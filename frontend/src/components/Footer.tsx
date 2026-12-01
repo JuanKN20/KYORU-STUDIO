@@ -15,17 +15,16 @@ const Footer: React.FC = () => {
 
   return (
     <footer className="kyoru-footer">
-      <div className="kyoru-footer__inner">
-        <div className="kyoru-footer__brand">
-          <Link to="/" className="kyoru-footer__wordmark" aria-label="Go to the Kyoru Studio homepage">
-            KYORU
-            <span>STUDIO</span>
+      <div className="kyoru-end__inner">
+        <div className="kyoru-end__brand">
+          <Link to="/" className="kyoru-end__wordmark" aria-label="Kyoru Studio — Home">
+            KYORU STUDIO
           </Link>
-          <p>A creative and technology studio connecting art, technology and multimedia production.</p>
+          <p>An independent studio for digital experiences, visual productions and original worlds.</p>
         </div>
 
-        <div className="kyoru-footer__columns">
-          <nav className="kyoru-footer__nav" aria-label="Footer navigation">
+        <div className="kyoru-end__columns">
+          <nav className="kyoru-end__nav" aria-label="Footer navigation">
             <h2>NAVIGATION</h2>
             <ul>
               {primaryLinks.map((item) => (
@@ -36,21 +35,19 @@ const Footer: React.FC = () => {
             </ul>
           </nav>
 
-          <section className="kyoru-footer__original" aria-labelledby="footer-productions-title">
+          <section className="kyoru-end__original" aria-labelledby="footer-productions-title">
             <h2 id="footer-productions-title">ORIGINAL PRODUCTION</h2>
             <Link to="/trabajos/yorutsugi">
               <span>
                 <strong>YORUTSUGI</strong>
-                <small>Original production / In development</small>
+                <small>IN DEVELOPMENT</small>
               </span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </section>
-
-          <div className="kyoru-footer__legal-slot" data-footer-slot="future-legal" hidden />
         </div>
 
-        <div className="kyoru-footer__bottom">
+        <div className="kyoru-end__bottom">
           <p>© {year} Kyoru Studio. All rights reserved.</p>
           <p>ART × TECHNOLOGY × STORY</p>
         </div>

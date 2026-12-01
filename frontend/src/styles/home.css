@@ -632,6 +632,8 @@
   }
 
   .kyoru-immersive-hero__title-line > span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
     display: inline-block;
   }
 
@@ -1271,733 +1273,271 @@
     transform: scale(0.995);
   }
 
-  .kyoru-original {
-    position: relative;
-    overflow: hidden;
-    background: #050506;
-    color: #f5f7fa;
-  }
-
-  .kyoru-original::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 1px;
-    background: linear-gradient(90deg, rgba(179, 23, 47, 0.9), rgba(245, 247, 250, 0.16) 40%, transparent 82%);
-  }
-
-  .kyoru-original__inner {
-    width: 100%;
-    max-width: none;
-    margin: 0 auto;
-    padding: var(--kyoru-section-space) var(--kyoru-page-gutter) var(--kyoru-section-space-major);
-  }
-
-  .kyoru-original__intro {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 1rem clamp(0.75rem, 2vw, 2rem);
-  }
-
-  .kyoru-original__intro .kyoru-section-index {
-    grid-column: 1 / 5;
-  }
-
-  .kyoru-original__status {
-    grid-column: 9 / -1;
-    justify-self: end;
-    margin: 0;
-    color: #e0a1ac;
-    font-size: 0.6875rem;
-    font-weight: 800;
-    letter-spacing: 0.2em;
-    line-height: 1.4;
-    text-transform: uppercase;
-  }
-
-  .kyoru-original__title {
-    grid-column: 1 / -1;
-    margin: clamp(2.5rem, 6vw, 5rem) 0 0;
-    color: #f5f7fa;
-    font-size: clamp(4.5rem, 14vw, 11rem);
-    font-weight: 900;
-    letter-spacing: -0.075em;
-    line-height: 0.74;
-    text-transform: uppercase;
-  }
-
-  .kyoru-original__copy {
-    grid-column: 7 / -1;
-    max-width: 38rem;
-    margin: clamp(2rem, 5vw, 4rem) 0 0;
-    padding-top: 1.4rem;
-    border-top: 1px solid rgba(179, 23, 47, 0.76);
-    color: rgba(245, 247, 250, 0.7);
-    font-size: clamp(0.95rem, 1.4vw, 1.125rem);
-    line-height: 1.7;
-  }
-
-  .kyoru-original__composition {
-    display: grid;
-    margin-top: clamp(3rem, 7vw, 6rem);
-    grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.65fr);
-    gap: clamp(2rem, 7vw, 6.5rem);
-    align-items: stretch;
-  }
-
-  .kyoru-original__visual {
-    position: relative;
-    min-height: clamp(27rem, 46vw, 38rem);
-    overflow: hidden;
-    border-top: 1px solid rgba(245, 247, 250, 0.18);
-    border-bottom: 1px solid rgba(245, 247, 250, 0.12);
-    background:
-      linear-gradient(118deg, transparent 0 34%, rgba(245, 247, 250, 0.035) 34% 52%, transparent 52%),
-      linear-gradient(104deg, transparent 0 67%, rgba(179, 23, 47, 0.09) 67% 82%, transparent 82%),
-      #09090c;
-  }
-
-  .kyoru-original__visual-word {
-    position: absolute;
-    right: -0.04em;
-    bottom: 3%;
-    color: rgba(245, 247, 250, 0.055);
-    font-size: clamp(7rem, 19vw, 16rem);
-    font-weight: 900;
-    letter-spacing: -0.08em;
-    line-height: 0.76;
-    text-transform: uppercase;
-  }
-
-  .kyoru-original__visual-signal {
-    position: absolute;
-    top: 51%;
-    left: 8%;
-    width: 88%;
-    height: 2px;
-    background: #b3172f;
-    transform: rotate(-7deg);
-    transform-origin: left;
-  }
-
-  .kyoru-original__visual-panel {
-    position: absolute;
-    border-color: rgba(245, 247, 250, 0.15);
-  }
-
-  .kyoru-original__visual-panel--world {
-    inset: 9% 8% 12% 14%;
-    border: 1px solid rgba(245, 247, 250, 0.09);
-    clip-path: polygon(9% 0, 100% 0, 91% 100%, 0 100%);
-  }
-
-  .kyoru-original__visual-panel--manga {
-    top: 22%;
-    left: 7%;
-    width: 24%;
-    height: 31%;
-    border-top: 1px solid;
-    border-left: 1px solid;
-  }
-
-  .kyoru-original__visual-panel--motion {
-    right: 10%;
-    bottom: 15%;
-    width: 19%;
-    height: 36%;
-    border-right: 1px solid;
-    border-bottom: 1px solid;
-  }
-
-  .kyoru-original__visual-index {
-    position: absolute;
-    top: 1.25rem;
-    left: 1.25rem;
-    color: rgba(245, 247, 250, 0.48);
-    font-size: 0.625rem;
-    font-weight: 800;
-    letter-spacing: 0.18em;
-  }
-
-  .kyoru-original__details {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .kyoru-original__disciplines {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid rgba(245, 247, 250, 0.2);
-  }
-
-  .kyoru-original__disciplines li {
-    display: grid;
-    grid-template-columns: 2rem minmax(0, 1fr);
-    gap: 1rem;
-    align-items: baseline;
-    padding: 1rem 0;
-    border-bottom: 1px solid rgba(245, 247, 250, 0.14);
-  }
-
-  .kyoru-original__disciplines span {
-    color: #b3172f;
-    font-size: 0.625rem;
-    font-weight: 800;
-  }
-
-  .kyoru-original__disciplines strong {
-    font-size: clamp(1.4rem, 2.6vw, 2.5rem);
-    font-weight: 900;
-    letter-spacing: -0.04em;
-    line-height: 0.9;
-  }
-
-  .kyoru-original__metadata {
-    display: grid;
-    gap: 0.8rem;
-    margin: 2rem 0 0;
-  }
-
-  .kyoru-original__metadata div {
-    display: grid;
-    grid-template-columns: 5rem minmax(0, 1fr);
-    gap: 1rem;
-  }
-
-  .kyoru-original__metadata dt,
-  .kyoru-original__metadata dd {
-    margin: 0;
-    font-size: 0.625rem;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    line-height: 1.5;
-  }
-
-  .kyoru-original__metadata dt {
-    color: rgba(245, 247, 250, 0.4);
-  }
-
-  .kyoru-original__metadata dd {
-    color: rgba(245, 247, 250, 0.78);
-  }
-
-  .kyoru-original__action {
-    align-self: flex-start;
-    margin-top: 2.5rem;
-  }
-
-  .kyoru-process {
-    position: relative;
-    overflow: clip;
-    background: #e8e9eb;
-    color: #09090c;
-  }
-
-  .kyoru-process::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(179, 23, 47, 0.9) 18%, rgba(9, 9, 12, 0.18) 64%, transparent);
-  }
-
-  .kyoru-process__inner {
-    display: grid;
-    width: 100%;
-    max-width: none;
-    margin: 0 auto;
-    padding: var(--kyoru-section-space) var(--kyoru-page-gutter);
-    grid-template-columns: minmax(19rem, 0.75fr) minmax(0, 1.25fr);
-    gap: clamp(3rem, 8vw, 8rem);
-    align-items: start;
-  }
-
-  .kyoru-process__header {
-    position: sticky;
-    top: 7rem;
-  }
-
-  .kyoru-process .kyoru-section-index {
-    color: rgba(9, 9, 12, 0.58);
-  }
-
-
-  .kyoru-process__title {
-    margin: clamp(3rem, 6vw, 5.5rem) 0 0;
-    font-size: clamp(3.6rem, 7vw, 7rem);
-    font-weight: 900;
-    letter-spacing: -0.07em;
-    line-height: 0.78;
-    text-transform: uppercase;
-  }
-
-  .kyoru-process__title span {
-    display: block;
-  }
-
-  .kyoru-process__title span:first-child {
-    color: transparent;
-    -webkit-text-stroke: 1.5px rgba(9, 9, 12, 0.42);
-  }
-
-  .kyoru-process__title span:last-child {
-    margin-top: 0.16em;
-  }
-
-  .kyoru-process__intro {
-    max-width: 29rem;
-    margin: 2rem 0 0;
-    padding-top: 1.25rem;
-    border-top: 1px solid rgba(179, 23, 47, 0.72);
-    color: rgba(9, 9, 12, 0.68);
-    font-size: 0.95rem;
-    line-height: 1.65;
-  }
-
-  .kyoru-process__sequence {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid rgba(9, 9, 12, 0.22);
-  }
-
-  .kyoru-process__step {
-    display: grid;
-    min-height: clamp(17rem, 31vh, 22rem);
-    grid-template-columns: minmax(8.5rem, 0.55fr) minmax(0, 1fr);
-    gap: clamp(1.5rem, 4vw, 3.5rem);
-    align-items: center;
-    border-bottom: 1px solid rgba(9, 9, 12, 0.22);
-  }
-
-  .kyoru-process__entity {
-    position: relative;
-    width: clamp(7.5rem, 13vw, 11rem);
-    aspect-ratio: 1;
-    justify-self: center;
-  }
-
-  .kyoru-process__entity-point,
-  .kyoru-process__entity-signal,
-  .kyoru-process__entity-frame,
-  .kyoru-process__entity-plane,
-  .kyoru-process__entity-result {
-    position: absolute;
-    display: block;
-  }
-
-  .kyoru-process__entity-point {
-    top: 50%;
-    left: 50%;
-    z-index: 4;
-    width: 0.55rem;
-    height: 0.55rem;
-    background: #b3172f;
-    transform: translate(-50%, -50%) rotate(45deg);
-  }
-
-  .kyoru-process__entity-signal {
-    top: 50%;
-    left: 9%;
-    z-index: 3;
-    width: 82%;
-    height: 2px;
-    background: #b3172f;
-    transform: rotate(-8deg) scaleX(0);
-    transform-origin: left;
-  }
-
-  .kyoru-process__entity-frame {
-    inset: 13%;
-    border: 1px solid rgba(9, 9, 12, 0.4);
-    clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
-    opacity: 0;
-    transform: scale(0.55);
-  }
-
-  .kyoru-process__entity-plane {
-    inset: 21% 8% 7% 27%;
-    background: linear-gradient(128deg, rgba(9, 9, 12, 0.08) 0 48%, rgba(179, 23, 47, 0.22) 48% 67%, rgba(9, 9, 12, 0.7) 67%);
-    clip-path: polygon(18% 0, 100% 0, 82% 100%, 0 100%);
-    opacity: 0;
-    transform: translateX(-18%);
-  }
-
-  .kyoru-process__entity-result {
-    right: -0.03em;
-    bottom: 3%;
-    color: #09090c;
-    font-size: clamp(2.4rem, 5vw, 4.5rem);
-    font-weight: 900;
-    letter-spacing: -0.08em;
-    line-height: 0.75;
-    opacity: 0;
-  }
-
-  .kyoru-process__step[data-stage="1"] .kyoru-process__entity-signal,
-  .kyoru-process__step[data-stage="2"] .kyoru-process__entity-signal,
-  .kyoru-process__step[data-stage="3"] .kyoru-process__entity-signal,
-  .kyoru-process__step[data-stage="4"] .kyoru-process__entity-signal {
-    transform: rotate(-8deg) scaleX(1);
-  }
-
-  .kyoru-process__step[data-stage="2"] .kyoru-process__entity-frame,
-  .kyoru-process__step[data-stage="3"] .kyoru-process__entity-frame,
-  .kyoru-process__step[data-stage="4"] .kyoru-process__entity-frame {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  .kyoru-process__step[data-stage="3"] .kyoru-process__entity-plane,
-  .kyoru-process__step[data-stage="4"] .kyoru-process__entity-plane {
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-  .kyoru-process__step[data-stage="4"] .kyoru-process__entity-result {
-    opacity: 1;
-  }
-
-  .kyoru-process__step-copy {
-    min-width: 0;
-  }
-
-  .kyoru-process__step-index {
-    color: #b3172f;
-    font-size: 0.6875rem;
-    font-weight: 900;
-    letter-spacing: 0.16em;
-  }
-
-  .kyoru-process__step h3 {
-    margin: 0.9rem 0 0;
-    font-size: clamp(2rem, 4.4vw, 4.25rem);
-    font-weight: 900;
-    letter-spacing: -0.06em;
-    line-height: 0.88;
-    text-transform: uppercase;
-  }
-
-  .kyoru-process__step p {
-    max-width: 27rem;
-    margin: 1rem 0 0;
-    color: rgba(9, 9, 12, 0.66);
-    font-size: 0.875rem;
-    line-height: 1.6;
-  }
-
-  @supports (animation-timeline: view()) {
-    .kyoru-process__entity {
-      animation: kyoru-process-materialize 1ms linear both;
-      animation-timeline: view(block);
-      animation-range: entry 15% cover 42%;
-    }
-  }
-
-  @keyframes kyoru-process-materialize {
-    from {
-      opacity: 0.55;
-      transform: scale(0.92);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
-  .kyoru-studio {
-    position: relative;
-    overflow: hidden;
-    background: #e8e9eb;
-    color: #09090c;
-  }
-
-  .kyoru-studio::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 1px;
-    background: linear-gradient(90deg, rgba(9, 9, 12, 0.2), rgba(179, 23, 47, 0.82) 76%, transparent);
-  }
-
-  .kyoru-studio__inner {
-    width: 100%;
-    max-width: none;
-    margin: 0 auto;
-    padding: var(--kyoru-section-space) var(--kyoru-page-gutter) var(--kyoru-section-space-major);
-  }
-
-  .kyoru-studio .kyoru-section-index {
-    color: rgba(9, 9, 12, 0.58);
-  }
-
-
-  .kyoru-studio__statement {
-    display: grid;
-    margin-top: clamp(3.5rem, 8vw, 7rem);
-    grid-template-columns: minmax(0, 1.35fr) minmax(19rem, 0.65fr);
-    gap: clamp(2.5rem, 8vw, 7rem);
-    align-items: end;
-  }
-
-  .kyoru-studio__statement h2 {
-    margin: 0;
-    font-size: clamp(4rem, 9vw, 8.75rem);
-    font-weight: 900;
-    letter-spacing: -0.075em;
-    line-height: 0.78;
-    text-transform: uppercase;
-  }
-
-  .kyoru-studio__statement h2 span {
-    display: block;
-  }
-
-  .kyoru-studio__statement h2 span:last-child {
-    margin-top: 0.14em;
-    color: transparent;
-    -webkit-text-stroke: 1.5px rgba(9, 9, 12, 0.48);
-  }
-
-  .kyoru-studio__statement > p {
-    margin: 0 0 0.35rem;
-    padding-top: 1.4rem;
-    border-top: 1px solid rgba(179, 23, 47, 0.75);
-    color: rgba(9, 9, 12, 0.7);
-    font-size: clamp(0.95rem, 1.35vw, 1.1rem);
-    line-height: 1.7;
-  }
-
-  .kyoru-studio__territories {
-    margin-top: clamp(5rem, 11vw, 9rem);
-  }
-
-  .kyoru-studio__territories > p {
-    margin: 0;
-    color: #09090c;
-    font-size: clamp(2.4rem, 6.8vw, 6.5rem);
-    font-weight: 900;
-    letter-spacing: -0.065em;
-    line-height: 0.88;
-    text-transform: uppercase;
-  }
-
-  .kyoru-studio__territories > p span {
-    color: #b3172f;
-    font-weight: 500;
-  }
-
-  .kyoru-studio__territories ul {
-    display: grid;
-    margin: clamp(2.75rem, 6vw, 5rem) 0 0;
-    padding: 0;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    list-style: none;
-    border-top: 1px solid rgba(9, 9, 12, 0.24);
-  }
-
-  .kyoru-studio__territories li {
-    display: flex;
-    min-height: 7rem;
-    align-items: center;
-    gap: 1.25rem;
-    border-bottom: 1px solid rgba(9, 9, 12, 0.24);
-  }
-
-  .kyoru-studio__territories li + li {
-    padding-left: 1.5rem;
-    border-left: 1px solid rgba(9, 9, 12, 0.18);
-  }
-
-  .kyoru-studio__territories li span {
-    color: #b3172f;
-    font-size: 0.625rem;
-    font-weight: 900;
-  }
-
-  .kyoru-studio__territories li strong {
-    font-size: clamp(1.5rem, 3vw, 3rem);
-    font-weight: 900;
-    letter-spacing: -0.05em;
-  }
+  .kyoru-original { position: relative; background: #050506; color: #f5f7fa; overflow-wrap: anywhere; }
+  .kyoru-ip { max-width: 120rem; margin: auto; padding: var(--kyoru-section-space) var(--kyoru-page-gutter); }
+  .kyoru-ip__header { display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+  .kyoru-ip__status { margin: 0; font-size: .7rem; font-weight: 700; letter-spacing: .14em; color: #e0a1ac; }
+  .kyoru-ip__story { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 3rem; align-items: end; margin: 4rem 0; }
+  .kyoru-ip__story h2 { margin: 0; font-family: var(--kyoru-font-display); font-size: clamp(2.5rem, 9vw, 9rem); line-height: 1; letter-spacing: -.035em; overflow-wrap: anywhere; }
+  .kyoru-ip__story p { margin: 0; max-width: 42ch; color: #bec0c6; line-height: 1.7; }
+  .kyoru-ip__composition { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 7rem); }
+  .kyoru-ip__manuscript { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 34rem; padding: clamp(1.5rem, 4vw, 4rem); border-top: 1px solid #454248; border-bottom: 1px solid #454248; }
+  .kyoru-ip__manuscript::before { content: ""; position: absolute; inset: 18% 0 12% 46%; border: 1px solid #b3172f; transform: skewY(-8deg); pointer-events: none; }
+  .kyoru-ip__margin, .kyoru-ip__folio { position: relative; font-size: .65rem; font-weight: 700; letter-spacing: .14em; color: #bec0c6; }
+  .kyoru-ip__world { position: relative; font-size: clamp(2.5rem, 5.2vw, 6rem); line-height: .98; font-weight: 800; letter-spacing: -.035em; }
+  .kyoru-ip__world em { font-family: var(--kyoru-font-display); font-weight: 400; color: #e0a1ac; }
+  .kyoru-ip__details { min-width: 0; display: flex; flex-direction: column; }
+  .kyoru-ip__territories { list-style: none; padding: 0; margin: 0; }
+  .kyoru-ip__territories li { padding: 1.35rem 0; border-bottom: 1px solid #35353c; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .75rem; }
+  .kyoru-ip__territories li:first-child { border-top: 1px solid #35353c; }
+  .kyoru-ip__territories strong { font-size: clamp(1.35rem, 2.2vw, 2.25rem); line-height: 1.1; letter-spacing: -.025em; }
+  .kyoru-ip__territories span { font-size: .75rem; color: #bec0c6; }
+  .kyoru-ip__metadata { display: grid; gap: .65rem; margin: 2.5rem 0 0; }
+  .kyoru-ip__metadata div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; font-size: .7rem; line-height: 1.5; }
+  .kyoru-ip__metadata dt { color: #bec0c6; }
+  .kyoru-ip__metadata dd { margin: 0; font-weight: 700; }
+  .kyoru-ip__action { margin-top: 2.5rem; align-self: start; min-height: 44px; }
+  .kyoru-process { position: relative; background: #e8e9eb; color: #09090c; overflow-wrap: anywhere; }
+  .kyoru-selected-work__content .kyoru-inline-action, .kyoru-ip__action { max-width: 100%; flex-wrap: wrap; }
+  .kyoru-selected-work__content .kyoru-inline-action > span:first-child, .kyoru-ip__action > span:first-child { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+  .kyoru-selected-work__content .kyoru-inline-action__line, .kyoru-ip__action .kyoru-inline-action__line { min-width: 1rem; flex-shrink: 1; }
+  .kyoru-making { max-width: 120rem; margin: auto; padding: var(--kyoru-section-space) var(--kyoru-page-gutter); }
+  .kyoru-making__header { display: grid; grid-template-columns: minmax(0, .55fr) minmax(0, 1fr); gap: 2rem; }
+  .kyoru-making .kyoru-section-index { color: #49494e; }
+  .kyoru-making__header h2 { margin: 0; font-family: var(--kyoru-font-sans); font-size: clamp(2.5rem, 5.6vw, 6rem); font-weight: 800; line-height: .98; letter-spacing: -.035em; overflow-wrap: anywhere; }
+  .kyoru-making__header h2 span { display: block; font-family: var(--kyoru-font-display); font-weight: 400; }
+  .kyoru-making__header > p { grid-column: 2; margin: 0; max-width: 45ch; line-height: 1.7; color: #49494e; }
+  .kyoru-making__journey { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 7vw, 7rem); align-items: start; margin-top: 4rem; }
+  .kyoru-making__visual { position: sticky; top: 7rem; display: grid; place-items: center; aspect-ratio: 1; max-height: 70svh; }
+  .kyoru-making__entity { width: min(100%, 34rem); max-height: 62svh; overflow: visible; }
+  .kyoru-making__entity path { stroke-width: 1; stroke: #49494e; transition: opacity 500ms var(--kyoru-ease-out), transform 500ms var(--kyoru-ease-out); transform-origin: center; }
+  .kyoru-making__entity .kyoru-making__point { fill: #b3172f; stroke: none; }
+  .kyoru-making__entity .kyoru-making__signal { stroke: #b3172f; }
+  .kyoru-making__built { fill: #09090c; }
+  .kyoru-making__real { position: absolute; bottom: 0; right: 0; font-weight: 800; font-size: clamp(2rem, 5vw, 5rem); letter-spacing: -.035em; transition: opacity 500ms var(--kyoru-ease-out); }
+  .kyoru-making__sequence { margin: 0; padding: 0; list-style: none; border: 0; }
+  .kyoru-making__step { min-height: 21rem; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 1.25rem; align-content: center; border-top: 1px solid #b9b9be; }
+  .kyoru-making__step:last-child { border-bottom: 1px solid #b9b9be; }
+  .kyoru-making__index { color: #901127; font-size: .75rem; font-weight: 700; padding-top: .35rem; }
+  .kyoru-making__step h3 { margin: 0; font-size: clamp(1.5rem, 2.7vw, 3rem); font-weight: 800; line-height: 1.05; letter-spacing: -.025em; }
+  .kyoru-making__step p { max-width: 38ch; margin: 1rem 0 0; color: #49494e; line-height: 1.7; }
+  @media (prefers-reduced-motion: no-preference) {
+    .kyoru-process[data-active-stage="0"] .kyoru-making__possibility,
+    .kyoru-process[data-active-stage="0"] .kyoru-making__structure,
+    .kyoru-process[data-active-stage="0"] .kyoru-making__built,
+    .kyoru-process[data-active-stage="0"] .kyoru-making__signal,
+    .kyoru-process[data-active-stage="0"] .kyoru-making__real,
+    .kyoru-process[data-active-stage="1"] .kyoru-making__structure,
+    .kyoru-process[data-active-stage="1"] .kyoru-making__built,
+    .kyoru-process[data-active-stage="1"] .kyoru-making__real,
+    .kyoru-process[data-active-stage="2"] .kyoru-making__built,
+    .kyoru-process[data-active-stage="2"] .kyoru-making__real,
+    .kyoru-process[data-active-stage="3"] .kyoru-making__real { opacity: 0; }
+    .kyoru-process[data-active-stage="1"] .kyoru-making__possibility { transform: scale(.93); }
+    .kyoru-process[data-active-stage="3"] .kyoru-making__possibility,
+    .kyoru-process[data-active-stage="4"] .kyoru-making__possibility { opacity: .2; }
+  }
+  @media (max-width: 767px) {
+    .kyoru-ip__story, .kyoru-ip__composition, .kyoru-making__header { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .kyoru-ip__story { margin: 2.5rem 0; }
+    .kyoru-ip__manuscript { min-height: 25rem; }
+    .kyoru-making__header > p { grid-column: 1; }
+    .kyoru-making__journey { grid-template-columns: minmax(0, .4fr) minmax(0, 1fr); gap: 1rem; margin-top: 2.5rem; }
+    .kyoru-making__visual { top: 6rem; max-height: 28svh; }
+    .kyoru-making__real { font-size: 1.15rem; bottom: -1.75rem; }
+    .kyoru-making__step { grid-template-columns: minmax(0, 1fr); min-height: 19rem; gap: .75rem; }
+    .kyoru-making__step h3 { font-size: clamp(1.35rem, 5.5vw, 2rem); overflow-wrap: anywhere; }
+    .kyoru-making__step p { font-size: .9rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kyoru-making__entity path, .kyoru-making__real { transition: none; }
+  }
+
+  .kyoru-studio { position: relative; background: var(--akai-black); color: var(--akai-white); border-top: 1px solid var(--akai-red); }
+  .kyoru-practice { max-width: 120rem; margin-inline: auto; padding: clamp(3rem, 6vw, 6rem) var(--kyoru-page-gutter) clamp(2rem, 4vw, 4rem); text-align: center; }
+  .kyoru-practice__manifesto { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .15em .25em; margin: 0; font-family: var(--kyoru-font-display); font-size: clamp(2rem, 4.8vw, 5.5rem); font-weight: 400; line-height: 1.15; letter-spacing: -.03em; }
+  .kyoru-practice__manifesto > * { min-width: 0; overflow-wrap: anywhere; }
+  .kyoru-practice__manifesto strong { font-family: var(--kyoru-font-sans); font-size: .9em; font-weight: 800; }
+  .kyoru-practice__manifesto i { font-family: var(--kyoru-font-sans); font-size: .5em; font-style: normal; vertical-align: middle; color: #e0a1ac; }
+  .kyoru-practice__description { max-width: 65ch; margin: 1.5rem auto; color: #bec0c6; line-height: 1.75; }
+  .kyoru-practice__action { min-height: 44px; max-width: 100%; flex-wrap: wrap; color: var(--akai-white); }
+  .kyoru-practice__action > span:first-child { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+  .kyoru-practice__action .kyoru-inline-action__line { min-width: 1rem; flex-shrink: 1; background: #bec0c6; }
+  .kyoru-practice__action:focus-visible { outline: 2px solid #e0a1ac; outline-offset: 5px; }
 
   .kyoru-showreel {
     position: relative;
-    overflow: hidden;
     background: #050506;
     color: #f5f7fa;
   }
 
-  .kyoru-showreel::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(179, 23, 47, 0.9) 22%, rgba(245, 247, 250, 0.14) 72%, transparent);
-  }
-
-  .kyoru-showreel__inner {
-    width: 100%;
-    max-width: none;
-    margin: 0 auto;
-    padding: var(--kyoru-section-space) var(--kyoru-page-gutter);
-  }
-
-  .kyoru-showreel__header {
-    display: grid;
-    width: min(100%, var(--kyoru-content-wide-max));
+  .kyoru-screening {
+    max-width: 120rem;
     margin-inline: auto;
-    grid-template-columns: minmax(14rem, 0.55fr) minmax(0, 1fr);
-    gap: 2rem;
-    align-items: end;
+    padding: clamp(1.5rem, 3vw, 3rem) var(--kyoru-page-gutter) var(--kyoru-section-space);
   }
 
-  .kyoru-showreel__header > div:last-child {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(14rem, 0.55fr);
-    gap: 2rem;
-    align-items: end;
+  .kyoru-screening__header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    align-items: baseline;
   }
 
-  .kyoru-showreel__header h2 {
+  .kyoru-screening__header h2 {
     margin: 0;
-    font-size: clamp(3rem, 7vw, 7rem);
-    font-weight: 900;
-    letter-spacing: -0.07em;
-    line-height: 0.8;
-    text-transform: uppercase;
-  }
-
-  .kyoru-showreel__header p {
-    margin: 0;
-    padding-top: 1rem;
-    border-top: 1px solid rgba(179, 23, 47, 0.8);
-    color: rgba(245, 247, 250, 0.67);
-    font-size: 0.9rem;
-    line-height: 1.6;
-  }
-
-  .kyoru-showreel__stage {
-    position: relative;
-    width: min(100%, var(--kyoru-content-wide-max));
-    aspect-ratio: 16 / 7;
-    min-height: 24rem;
-    max-height: 75rem;
-    margin: clamp(3rem, 7vw, 6rem) auto 0;
-    overflow: hidden;
-    border-top: 1px solid rgba(245, 247, 250, 0.16);
-    border-bottom: 1px solid rgba(245, 247, 250, 0.12);
-    background:
-      linear-gradient(118deg, transparent 0 37%, rgba(245, 247, 250, 0.035) 37% 52%, transparent 52%),
-      linear-gradient(105deg, transparent 0 67%, rgba(179, 23, 47, 0.1) 67% 80%, transparent 80%),
-      #09090c;
-  }
-
-  .kyoru-showreel__word {
-    position: absolute;
-    right: -0.035em;
-    bottom: 2%;
-    color: rgba(245, 247, 250, 0.055);
-    font-size: clamp(8rem, 21vw, 18rem);
-    font-weight: 900;
-    letter-spacing: -0.08em;
-    line-height: 0.74;
-  }
-
-  .kyoru-showreel__signal {
-    position: absolute;
-    top: 52%;
-    left: 7%;
-    width: 87%;
-    height: 2px;
-    background: #b3172f;
-    transform: rotate(-5deg);
-  }
-
-  .kyoru-showreel__frame {
-    position: absolute;
-    border-color: rgba(245, 247, 250, 0.15);
-  }
-
-  .kyoru-showreel__frame--primary {
-    inset: 8% 7% 11% 13%;
-    border: 1px solid rgba(245, 247, 250, 0.09);
-    clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
-  }
-
-  .kyoru-showreel__frame--secondary {
-    top: 25%;
-    left: 7%;
-    width: 22%;
-    height: 38%;
-    border-top: 1px solid;
-    border-left: 1px solid;
-  }
-
-  .kyoru-showreel__label {
-    position: absolute;
-    right: 1.25rem;
-    bottom: 1.25rem;
-    color: rgba(245, 247, 250, 0.48);
-    font-size: 0.625rem;
+    font-size: clamp(1.5rem, 2.5vw, 2.5rem);
     font-weight: 800;
-    letter-spacing: 0.18em;
-    writing-mode: vertical-rl;
+    line-height: .98;
+    letter-spacing: -.035em;
+    overflow-wrap: anywhere;
   }
 
-  .kyoru-contact-finale {
+  .kyoru-screening__header h2 span {
+    display: inline;
+    font-family: var(--kyoru-font-display);
+    font-weight: 400;
+  }
+
+  .kyoru-screening__header > p {
+    grid-column: 2;
+    margin: 0;
+    max-width: 35ch;
+    color: #bec0c6;
+    line-height: 1.7;
+  }
+
+  .kyoru-screening__stage {
     position: relative;
+    display: grid;
+    width: 100%;
+    isolation: isolate;
+    aspect-ratio: 16 / 9;
+    min-height: 14rem;
+    min-width: 0;
+    margin-top: 1.5rem;
     overflow: hidden;
-    border-top: 1px solid rgba(245, 247, 250, 0.12);
-    background: #050506;
-    color: #f5f7fa;
+    background: #0e0f12;
+    border-block: 1px solid #35353c;
   }
 
-  .kyoru-contact-finale::before {
+  .kyoru-screening__stage[data-media-state="pending"]::before,
+  .kyoru-screening__stage[data-media-state="pending"]::after {
     content: "";
     position: absolute;
-    top: 0;
-    right: clamp(1.25rem, 6vw, 6rem);
-    width: min(24vw, 22rem);
-    height: 1px;
-    background: #b3172f;
-    transform: rotate(-8deg);
-    transform-origin: right;
+    inset-block: 0;
+    width: 50%;
+    z-index: 1;
+    background: #050506;
+    pointer-events: none;
+    transition: transform 650ms var(--kyoru-ease-out);
   }
 
-  .kyoru-contact-finale__inner {
+  .kyoru-screening__stage::before { left: 0; transform: translateX(-101%); }
+  .kyoru-screening__stage::after { right: 0; transform: translateX(101%); }
+
+  .kyoru-screening__pending {
     position: relative;
-    width: 100%;
-    margin: 0 auto;
-    padding: var(--kyoru-section-space-major) var(--kyoru-page-gutter) var(--kyoru-section-space);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+    padding: clamp(1rem, 4vw, 4rem);
   }
 
-  .kyoru-contact-finale__statement {
-    display: grid;
-    grid-template-columns: minmax(0, 2.4fr) minmax(16rem, 0.7fr);
-    gap: clamp(2rem, 5vw, 6rem);
-    align-items: end;
-    margin-top: clamp(2.75rem, 6vw, 6rem);
-  }
-
-  .kyoru-contact-finale__statement h2 {
+  .kyoru-screening__statement {
     margin: 0;
-    font-size: clamp(4.5rem, 9.8vw, 9.75rem);
-    font-weight: 950;
-    line-height: 0.8;
-    letter-spacing: -0.075em;
-    text-wrap: balance;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: clamp(1.5rem, 6vw, 6rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -.035em;
   }
 
-  .kyoru-contact-finale__statement h2 span {
+  .kyoru-screening__statement em {
+    color: #e0a1ac;
+    font-family: var(--kyoru-font-display);
+    font-weight: 400;
+  }
+
+  .kyoru-screening__status {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    align-self: center;
+    text-align: center;
+    font-size: clamp(.65rem, 1vw, .85rem);
+    line-height: 1.7;
+    letter-spacing: .1em;
+    color: #bec0c6;
+  }
+
+  .kyoru-screening__status strong { color: #f5f7fa; }
+
+  .kyoru-screening__stage video {
     display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
 
-  .kyoru-contact-finale__statement h2 span:last-child {
-    color: #b3172f;
+  .kyoru-screening__feedback { position: absolute; inset: auto 1rem 4rem; }
+  .kyoru-screening__feedback:empty { display: none; }
+
+  .kyoru-screening__notes {
+    display: flex;
+    gap: 2rem;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: 1.5rem;
+    color: #bec0c6;
+    font-size: .8rem;
+    line-height: 1.7;
+  }
+
+  .kyoru-screening__notes > span { flex-shrink: 0; }
+  .kyoru-screening__notes p { max-width: 45ch; margin: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .kyoru-screening__stage[data-in-view="false"]::before,
+    .kyoru-screening__stage[data-in-view="false"]::after { transform: translateX(0); }
+
+    @supports (animation-timeline: view()) {
+      .kyoru-practice__manifesto {
+        animation: kyoru-pillar-typeset linear both;
+        animation-timeline: view(block);
+        animation-range: entry 0% cover 25%;
+      }
+    }
+  }
+
+  @keyframes kyoru-pillar-typeset {
+    from { transform: translateY(.12em); }
+    to { transform: translateX(0); }
+  }
+
+  @media (max-width: 767px) {
+    .kyoru-practice__header,
+    .kyoru-practice__introduction,
+    .kyoru-screening__header { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .kyoru-practice__action { justify-self: start; }
+    .kyoru-practice__pillars { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+    .kyoru-practice__pillar dd { max-width: 36ch; }
+    .kyoru-practice__closing { text-align: left; }
+    .kyoru-screening__header > p { grid-column: 1; }
+    .kyoru-screening__statement { font-size: clamp(1.25rem, 6.2vw, 3rem); }
+    .kyoru-screening__notes { display: block; }
+    .kyoru-screening__notes p { margin-top: .75rem; }
+    .kyoru-screening__stage { aspect-ratio: 16 / 9; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kyoru-screening__stage::before,
+    .kyoru-screening__stage::after { display: none; }
+    .kyoru-practice__manifesto { animation: none; transform: none; }
   }
 
   .kyoru-hero__title-line:first-child,
@@ -2022,219 +1562,86 @@
     letter-spacing: -0.035em;
   }
 
-  .kyoru-contact-finale__statement p {
-    max-width: 28rem;
-    margin: 0;
-    padding-bottom: 0.35rem;
-    color: rgba(245, 247, 250, 0.66);
-    font-size: clamp(0.95rem, 1.25vw, 1.125rem);
-    line-height: 1.75;
+  .kyoru-contact-finale { background: #701322; color: var(--akai-white); }
+  .kyoru-invitation { max-width: 120rem; margin-inline: auto; padding: clamp(3rem, 7vw, 7rem) var(--kyoru-page-gutter); display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; }
+  .kyoru-invitation h2 { margin: 0; font-size: clamp(2.25rem, 6.3vw, 7rem); font-family: var(--kyoru-font-display); font-weight: 400; line-height: 1; letter-spacing: -.035em; overflow-wrap: anywhere; }
+  .kyoru-invitation h2 span { font-family: var(--kyoru-font-sans); font-weight: 800; }
+  .kyoru-invitation__response { min-width: 0; }
+  .kyoru-invitation__response p { max-width: 36ch; margin: 0 0 1.5rem; line-height: 1.7; }
+  .kyoru-invitation__action { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; padding: .85rem 0; border-block: 1px solid currentColor; color: inherit; font-size: .85rem; font-weight: 800; letter-spacing: .08em; }
+  .kyoru-invitation__action span { min-width: 0; overflow-wrap: anywhere; }
+  .kyoru-invitation__action svg { flex: none; transition: transform 180ms var(--kyoru-ease-out); }
+  .kyoru-invitation__action:focus-visible { outline: 2px solid var(--akai-white); outline-offset: 5px; }
+  .kyoru-invitation__action:focus-visible svg { transform: translate(3px, -3px); }
+  .kyoru-invitation__action:active svg { transform: translate(3px, -3px) scale(.95); }
+  @media (hover: hover) and (pointer: fine) { .kyoru-invitation__action:hover svg { transform: translate(3px, -3px); } }
+  @media (max-width: 767px) {
+    .kyoru-invitation { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   }
-
-  .kyoru-contact-finale__action {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    grid-template-columns: auto minmax(2rem, 1fr) auto;
-    gap: clamp(1rem, 3vw, 3rem);
-    align-items: center;
-    min-height: clamp(6rem, 9vw, 8rem);
-    margin-top: clamp(3rem, 7vw, 7rem);
-    border-top: 1px solid rgba(245, 247, 250, 0.4);
-    border-bottom: 1px solid rgba(245, 247, 250, 0.4);
-    color: #f5f7fa;
-    font-size: clamp(1rem, 1.55vw, 1.35rem);
-    font-weight: 900;
-    letter-spacing: 0.16em;
-    text-decoration: none;
-    transition: transform var(--kyoru-motion-instant) var(--kyoru-ease-out);
-  }
-
-  .kyoru-contact-finale__action::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background: #b3172f;
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform var(--kyoru-motion-fast) var(--kyoru-ease-out);
-  }
-
-  .kyoru-contact-finale__action-line {
-    height: 1px;
-    background: currentColor;
-    opacity: 0.38;
-  }
-
-  .kyoru-contact-finale__action:active {
-    color: rgba(245, 247, 250, 0.72);
-    transform: scale(0.995);
-  }
-
-  .kyoru-contact-finale__action svg {
-    transition: transform var(--kyoru-motion-fast) var(--kyoru-ease-out);
-  }
-
-  .kyoru-contact-finale__action:focus-visible svg {
-    transform: translate(0.25rem, -0.25rem);
-  }
-
-  .kyoru-contact-finale__action:focus-visible {
-    outline: 2px solid #f5f7fa;
-    outline-offset: 5px;
-  }
-
-  .kyoru-contact-finale__signal {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 1rem;
-    color: rgba(245, 247, 250, 0.22);
-    font-size: 0.625rem;
-    font-weight: 800;
-    letter-spacing: 0.22em;
-  }
+  @media (prefers-reduced-motion: reduce) { .kyoru-invitation__action svg { transition: none; transform: none; } }
 
   .kyoru-footer {
-    position: relative;
-    border-top: 1px solid rgba(245, 247, 250, 0.16);
-    background: #020203;
-    color: #f5f7fa;
+    --kyoru-footer-muted: #bec0c6;
+    --kyoru-footer-rule: #35353c;
+    background: var(--akai-black);
+    color: var(--akai-white);
   }
-
-  .kyoru-footer__inner {
-    width: 100%;
-    margin: 0 auto;
-    padding: var(--kyoru-section-space-compact) var(--kyoru-page-gutter) clamp(1.75rem, 3vw, 2.75rem);
-  }
-
-  .kyoru-footer__brand {
+  .kyoru-end__inner {
+    max-width: 120rem;
+    margin-inline: auto;
+    padding: clamp(1.75rem, 3.3vw, 3.5rem) var(--kyoru-page-gutter) 1.25rem;
     display: grid;
-    grid-template-columns: minmax(0, 1.65fr) minmax(16rem, 0.55fr);
-    gap: clamp(2rem, 6vw, 7rem);
-    align-items: end;
+    gap: clamp(1.25rem, 2.5vw, 2.5rem);
+    grid-template-columns: minmax(0, 1fr);
   }
-
-  .kyoru-footer__wordmark {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 0.22em;
-    color: #f5f7fa;
-    font-size: clamp(3.75rem, 9vw, 9rem);
-    font-weight: 950;
-    line-height: 0.78;
-    letter-spacing: -0.075em;
-    text-decoration: none;
+  .kyoru-end__columns { display: grid; gap: inherit; grid-template-columns: minmax(0, 1fr); }
+  .kyoru-end__brand, .kyoru-end__nav, .kyoru-end__original {
+    min-width: 0;
+    border-top: 1px solid var(--kyoru-footer-rule);
+    padding-top: .85rem;
+    overflow-wrap: anywhere;
   }
-
-  .kyoru-footer__wordmark span {
-    color: rgba(245, 247, 250, 0.25);
-    transition: none;
+  .kyoru-end__brand { position: relative; }
+  .kyoru-end__brand::before {
+    content: '';
+    position: absolute;
+    inset: -1px auto auto 0;
+    width: 2rem;
+    height: 1px;
+    background: var(--akai-red);
   }
-
-  .kyoru-footer__wordmark:focus-visible,
-  .kyoru-footer__nav a:focus-visible,
-  .kyoru-footer__original a:focus-visible {
-    outline: 2px solid #f5f7fa;
-    outline-offset: 5px;
+  .kyoru-end__wordmark, .kyoru-end__original strong {
+    font-family: var(--kyoru-font-display);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -.025em;
   }
-
-  .kyoru-footer__brand > p {
-    max-width: 27rem;
-    margin: 0;
-    color: rgba(245, 247, 250, 0.52);
-    font-size: 0.875rem;
-    line-height: 1.75;
+  .kyoru-end__wordmark { display: inline-flex; align-items: center; min-height: 44px; font-size: clamp(1.65rem, 2.7vw, 2.65rem); }
+  .kyoru-end__brand p { max-width: 39ch; margin: .35rem 0 0; color: var(--kyoru-footer-muted); font-size: .9rem; line-height: 1.6; }
+  .kyoru-end__columns h2 { margin: 0; font-size: .75rem; font-weight: 700; letter-spacing: .1em; color: var(--kyoru-footer-muted); }
+  .kyoru-end__nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .75rem; margin: .2rem 0 0; padding: 0; list-style: none; }
+  .kyoru-end__nav a { display: flex; align-items: center; min-height: 44px; font-size: .9rem; }
+  .kyoru-end__original > a { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 44px; padding-block: .55rem .25rem; }
+  .kyoru-end__original strong { display: block; font-size: clamp(1.55rem, 2.45vw, 2.4rem); }
+  .kyoru-end__original small { display: block; margin-top: .4rem; color: var(--kyoru-footer-muted); font-size: .7rem; letter-spacing: .08em; line-height: 1.5; }
+  .kyoru-end__original svg { flex: none; color: #e0a1ac; }
+  .kyoru-end__original > a > span { min-width: 0; }
+  .kyoru-end__inner a:focus-visible { outline: 2px solid #e0a1ac; outline-offset: 3px; }
+  .kyoru-end__wordmark:hover, .kyoru-end__nav a:hover, .kyoru-end__original > a:hover strong { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+  .kyoru-end__bottom { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem 2rem; padding-top: .9rem; border-top: 1px solid var(--kyoru-footer-rule); color: var(--kyoru-footer-muted); font-size: .75rem; line-height: 1.6; overflow-wrap: anywhere; }
+  .kyoru-end__bottom p { margin: 0; }
+  .kyoru-end__bottom p:last-child { letter-spacing: .1em; }
+  @media (min-width: 600px) {
+    .kyoru-end__columns { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   }
-
-  .kyoru-footer__columns {
-    display: grid;
-    grid-template-columns: minmax(14rem, 0.75fr) minmax(18rem, 1.25fr);
-    gap: clamp(3rem, 8vw, 9rem);
-    margin-top: clamp(3.5rem, 7vw, 7rem);
-    padding-top: clamp(2rem, 3vw, 3rem);
-    border-top: 1px solid rgba(245, 247, 250, 0.16);
-  }
-
-  .kyoru-footer__nav h2,
-  .kyoru-footer__original h2 {
-    margin: 0 0 1.25rem;
-    color: rgba(245, 247, 250, 0.36);
-    font-size: 0.625rem;
-    font-weight: 800;
-    letter-spacing: 0.2em;
-  }
-
-  .kyoru-footer__nav ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 1.5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .kyoru-footer__nav li {
-    border-bottom: 1px solid rgba(245, 247, 250, 0.12);
-  }
-
-  .kyoru-footer__nav a {
-    display: flex;
-    align-items: center;
-    min-height: 3.25rem;
-    color: rgba(245, 247, 250, 0.72);
-    font-size: 0.8125rem;
-    font-weight: 750;
-    letter-spacing: 0.08em;
-    text-decoration: none;
-    transition: transform var(--kyoru-motion-fast) var(--kyoru-ease-out);
-  }
-
-  .kyoru-footer__original > a {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 1.5rem;
-    align-items: center;
-    min-height: 5rem;
-    border-top: 1px solid rgba(245, 247, 250, 0.38);
-    border-bottom: 1px solid rgba(245, 247, 250, 0.38);
-    color: #f5f7fa;
-    text-decoration: none;
-    transition: transform var(--kyoru-motion-fast) var(--kyoru-ease-out);
-  }
-
-  .kyoru-footer__original strong,
-  .kyoru-footer__original small {
-    display: block;
-  }
-
-  .kyoru-footer__original strong {
-    font-size: clamp(1.25rem, 2vw, 1.75rem);
-    letter-spacing: 0.12em;
-  }
-
-  .kyoru-footer__original small {
-    margin-top: 0.3rem;
-    color: rgba(245, 247, 250, 0.42);
-    font-size: 0.6875rem;
-    letter-spacing: 0.08em;
-  }
-
-  .kyoru-footer__bottom {
-    display: flex;
-    justify-content: space-between;
-    gap: 2rem;
-    margin-top: clamp(3rem, 6vw, 6rem);
-    padding-top: 1.25rem;
-    border-top: 1px solid rgba(245, 247, 250, 0.1);
-    color: rgba(245, 247, 250, 0.32);
-    font-size: 0.625rem;
-    line-height: 1.6;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+  @media (min-width: 900px) {
+    .kyoru-end__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
+    .kyoru-end__columns { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
   }
 
   .kyoru-capabilities--editorial .kyoru-capabilities__heading { align-items: start; }
+  .kyoru-capabilities--editorial { overflow-wrap: anywhere; }
+  .kyoru-discipline button > span { min-width: 0; }
   .kyoru-capabilities--editorial .kyoru-capabilities__heading h2 { max-width: 16ch; line-height: .98; letter-spacing: -.04em; }
   .kyoru-disciplines__intro { margin-top: 1.5rem; font-size: clamp(1rem, 1.7vw, 1.4rem); color: #49494e; }
   .kyoru-disciplines { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); max-width: var(--kyoru-content-wide-max); margin: 3rem auto 0; }
@@ -2315,7 +1722,7 @@
   @media (hover: hover) and (pointer: fine) {
     .kyoru-selected-work--world .kyoru-inline-action:hover { text-decoration-color: #fff; }
   }
-  .kyoru-selected-work--world .kyoru-selected-work__title { font-size: clamp(2.6rem, 5vw, 5.8rem); line-height: 1.05; white-space: nowrap; }
+  .kyoru-selected-work--world .kyoru-selected-work__title { font-size: clamp(2.6rem, 5vw, 5.8rem); line-height: 1.05; white-space: normal; overflow-wrap: anywhere; }
   .kyoru-selected-work__status { margin-top: 1rem; color: #f5f7fa; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
   .kyoru-selected-work--world .kyoru-selected-work__description { color: #e1dfe1; }
   @media (max-width: 767px) {

@@ -28,6 +28,7 @@ const KyoruHero: React.FC = () => {
   const [ambientVideoAllowed, setAmbientVideoAllowed] = useState(shouldPlayAmbientVideo);
   const [ambientVideoPlaying, setAmbientVideoPlaying] = useState(false);
   const [ambientFallback, setAmbientFallback] = useState(false);
+  const [motionPaused, setMotionPaused] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
   const ambientVideoRef = useRef<HTMLVideoElement>(null);
   const filmRef = useRef<HTMLVideoElement>(null);
@@ -89,7 +90,7 @@ const KyoruHero: React.FC = () => {
 
     let inView = true;
     const syncPlayback = () => {
-      const active = inView && !document.hidden && !window.matchMedia(REDUCED_MOTION_QUERY).matches;
+      const active = inView && !document.hidden && !motionPaused && !window.matchMedia(REDUCED_MOTION_QUERY).matches;
       hero.dataset.atmosphereActive = String(active);
       for (const video of [ambientVideoRef.current, filmRef.current]) {
         if (!video) continue;
@@ -105,17 +106,19 @@ const KyoruHero: React.FC = () => {
     );
 
     observer.observe(hero);
+    syncPlayback();
     document.addEventListener('visibilitychange', syncPlayback);
     return () => {
       observer.disconnect();
       document.removeEventListener('visibilitychange', syncPlayback);
     };
-  }, [ambientVideoAllowed]);
+  }, [ambientVideoAllowed, motionPaused]);
 
   return (
     <section
       ref={heroRef}
       data-atmosphere-active="true"
+      data-motion-paused={motionPaused ? 'true' : 'false'}
       className={`kyoru-immersive-hero${introActive ? ' kyoru-immersive-hero--intro' : ''}`}
       aria-labelledby="home-hero-title"
     >
@@ -204,6 +207,9 @@ const KyoruHero: React.FC = () => {
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
+            <button type="button" className="kyoru-motion-control" aria-pressed={motionPaused} onClick={() => setMotionPaused((paused) => !paused)}>
+              {motionPaused ? 'RESUME HERO MOTION' : 'PAUSE HERO MOTION'}
+            </button>
           </div>
 
           <div className="kyoru-immersive-hero__handoff" aria-hidden="true">

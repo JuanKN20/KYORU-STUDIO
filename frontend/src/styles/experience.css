@@ -1592,6 +1592,11 @@
     }
   }
 
+  .kyoru-motion-control { min-height: 44px; padding: .5rem 0; color: #f5f7fa; font-size: .75rem; font-weight: 700; text-decoration: underline; text-underline-offset: .3em; }
+  .kyoru-motion-control:focus-visible { outline: 2px solid #f5f7fa; outline-offset: 4px; }
+  .kyoru-immersive-hero[data-motion-paused="true"] .kyoru-immersive-hero__scroll-cue i { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { .kyoru-motion-control { display: none; } }
+
   /* Frame-backed loading stays dark until the ambient film is paintable. */
   .kyoru-immersive-hero__atmosphere[data-static-fallback="false"] .kyoru-immersive-hero__moon-scene { opacity: 0; }
 
