@@ -1,198 +1,104 @@
-import React from 'react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Boxes, Check, Clapperboard, Code2, Gamepad2, Palette, PenTool } from 'lucide-react';
 import { disciplines, positioning, servicePath } from '../data/disciplines';
+import { serviceDisciplines, servicesEditorial, servicesLocale } from '../data/servicesEditorial';
+import { DisciplineGraphic } from '../components/ServicesGraphics';
+import ServicesHeroFilm from '../components/ServicesHeroFilm';
+import '../styles/services.css';
 
-const commercialServices = disciplines.filter(({ position }) => position === 'commercial');
-const disciplineIcons = { digital: Code2, design: Palette, illustration: PenTool, '3d': Boxes, motion: Clapperboard, games: Gamepad2 };
+const copy = servicesEditorial[servicesLocale];
+const modules = serviceDisciplines.map((id) => ({
+  id,
+  discipline: disciplines.find((item) => item.id === id),
+}));
 
-const Services: React.FC = () => {
+export default function Services() {
+  const [filmTools, setFilmTools] = useState<HTMLDivElement | null>(null);
+
   return (
-    <div className="w-full overflow-hidden">
-      <header className="relative isolate overflow-hidden pt-28 sm:pt-32 lg:pt-36" aria-labelledby="services-page-title">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-30 bg-[radial-gradient(circle_at_16%_18%,rgba(179,23,47,0.24),transparent_42%),radial-gradient(circle_at_84%_28%,rgba(255,59,92,0.12),transparent_38%),linear-gradient(180deg,#0a0b0f_0%,#050506_62%,#08090d_100%)]"
-        />
-        <div aria-hidden="true" className="absolute inset-0 -z-20 bg-gradient-to-b from-black/70 via-black/80 to-black/95" />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-akai-grid bg-[length:32px_32px] opacity-[0.15] [mask-image:radial-gradient(circle_at_center,black_18%,transparent_80%)]"
-        />
-
-        <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8 lg:pb-24">
-          <div className="flex items-center gap-3">
-            <div aria-hidden="true" className="akai-hud-line" />
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-red-300">NUESTROS SERVICIOS</p>
-          </div>
-
-          <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)] lg:items-end lg:gap-14">
-            <div className="min-w-0 animate-fade-up motion-reduce:animate-none">
-              <h1
-                id="services-page-title"
-                className="max-w-4xl text-[2.45rem] font-black leading-[1.07] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.5rem] xl:text-6xl"
-              >
-                Soluciones creativas y tecnológicas para dar forma a tu proyecto.
-              </h1>
-              <p className="mt-6 max-w-3xl text-base leading-relaxed text-zinc-300 sm:text-lg">
-                En Kyoru Studio integramos desarrollo web, experiencias 3D y producción visual para convertir ideas en soluciones
-                digitales claras, funcionales y adaptadas a cada proyecto.
-              </p>
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link
-                  to="/contact"
-                  className="akai-btn-primary gap-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-                >
-                  Presentar un proyecto
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <a
-                  href="#servicios"
-                  className="akai-btn-secondary motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-                >
-                  Conocer los servicios
-                </a>
-              </div>
-            </div>
-
-            <div className="animate-fade-up motion-reduce:animate-none lg:[animation-delay:120ms]">
-              <div className="relative overflow-hidden rounded-3xl border border-red-500/20 bg-akai-gray/60 p-5 shadow-[0_24px_70px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:p-6">
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,rgba(255,59,92,0.16),transparent_44%)]"
-                />
-                <div className="relative">
-                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-red-300">Una propuesta integrada</p>
-                  <p className="mt-3 text-xl font-bold leading-snug text-white sm:text-2xl">
-                    Tres áreas que pueden trabajar juntas o responder a una necesidad específica.
-                  </p>
-
-                  <ul className="mt-6 space-y-3" aria-label="Servicios oficiales de Kyoru Studio">
-                    {commercialServices.map((service, index) => (
-                      <li
-                        key={service.id}
-                        className="flex items-center gap-4 rounded-2xl border border-red-900/40 bg-black/30 px-4 py-3"
-                      >
-                        <span className="text-xs font-bold tracking-[0.18em] text-red-300">{String(index + 1).padStart(2, '0')}</span>
-                        <span className="text-sm font-semibold text-zinc-100">{service.detail.title}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+    <div className="kyoru-services" lang={servicesLocale}>
+      <header className="kyoru-services__hero" aria-labelledby="services-page-title">
+        <div className="kyoru-services__rail kyoru-services__hero-layout">
+          <div className="kyoru-services__intro">
+            <h1 id="services-page-title">{copy.hero[0]} <strong>{copy.hero[1]}</strong></h1>
+            <p>{copy.intro}</p>
+            <div className="kyoru-services__actions">
+              <Link to="#servicios" className="kyoru-services__action">
+                {copy.explore} <ArrowDown aria-hidden="true" />
+              </Link>
+              <Link to="/contact" className="kyoru-services__action">
+                {copy.talk} <ArrowUpRight aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </div>
+        <ServicesHeroFilm locale={servicesLocale} tools={filmTools} />
       </header>
 
-      <section
-        id="servicios"
-        aria-labelledby="services-categories-title"
-        className="mx-auto w-full max-w-7xl scroll-mt-24 px-4 py-16 sm:scroll-mt-28 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
-      >
-        <div className="max-w-3xl">
-          <div className="flex items-center gap-3">
-            <div aria-hidden="true" className="akai-hud-line" />
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-red-300">ÁREAS DE TRABAJO</p>
-          </div>
-          <h2 id="services-categories-title" className="akai-section-title mt-3">
-            Seis disciplinas para construir, visualizar y comunicar.
-          </h2>
-          <p className="akai-section-subtitle max-w-3xl leading-relaxed">
-            Explora nuestros servicios comerciales, las capacidades disponibles bajo consulta, la producción original y las áreas de investigación del estudio.
-          </p>
-        </div>
-
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {disciplines.map((service) => {
-            const Icon = disciplineIcons[service.id as keyof typeof disciplineIcons];
-            const titleId = `${service.id}-title`;
-
-            return (
-              <article
-                key={service.id}
-                id={service.legacyAnchor ?? service.slug}
-                tabIndex={-1}
-                aria-labelledby={titleId}
-                className="akai-card relative flex h-full min-w-0 scroll-mt-24 flex-col overflow-hidden p-6 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:scroll-mt-28 sm:p-7"
-              >
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red-400/70 to-transparent"
-                />
-                <div className="flex items-center justify-between gap-4">
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-red-500/35 bg-red-950/45 text-red-100">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <span className="text-sm font-black tracking-[0.22em] text-red-300">{positioning[service.position].es}</span>
-                </div>
-
-                <h3 id={titleId} className="mt-6 text-2xl font-bold leading-tight text-white">
-                  {service.detail.title}
-                </h3>
-                <p className="mt-4 text-sm leading-relaxed text-zinc-300 sm:text-base">{service.detail.description}</p>
-
-                <div className="mt-6 border-t border-red-900/35 pt-5">
-                  <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-red-300">Capacidades</h4>
-                  <ul className="mt-4 space-y-3">
-                    {service.detail.capabilities.map((capability) => (
-                      <li key={capability} className="flex items-start gap-3 text-sm leading-relaxed text-zinc-200">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-red-300" aria-hidden="true" />
-                        <span>{capability}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-auto pt-8">
+      <section className="kyoru-services__index" aria-labelledby="services-categories-title">
+        <div ref={setFilmTools} className="kyoru-services__rail kyoru-services__film-tools" />
+        <div id="servicios" tabIndex={-1} className="kyoru-services__rail">
+          <header className="kyoru-services__index-heading">
+            <h2 id="services-categories-title">{copy.index}</h2>
+            <p>{copy.indexIntro}</p>
+          </header>
+          <ol className="kyoru-services__entries" role="list">
+            {modules.map(({ id, discipline }, index) => {
+              if (!discipline) return null;
+              const titleId = `${id}-title`;
+              const summaryId = `${id}-summary`;
+              const entry = copy.disciplines[id];
+              return (
+                <li
+                  key={discipline.id}
+                  id={discipline.legacyAnchor ?? discipline.slug}
+                  tabIndex={-1}
+                  className="kyoru-services__entry"
+                  data-discipline={id}
+                >
                   <Link
-                    to={servicePath(service.slug)}
-                    aria-label={`Explorar ${service.detail.title}`}
-                    className="akai-btn-secondary w-full gap-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto lg:w-full xl:w-auto"
+                    to={servicePath(discipline.slug)}
+                    id={`services-explore-${discipline.id}`}
+                    data-history-origin
+                    data-discipline-preview={discipline.id}
+                    aria-labelledby={titleId}
+                    aria-describedby={summaryId}
+                    className="kyoru-services__entry-link"
                   >
-                    Explorar disciplina
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <div className="kyoru-services__entry-copy">
+                      <span aria-hidden="true" className="kyoru-services__number">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <h3 id={titleId}>{entry.title}</h3>
+                      <div id={summaryId} className="kyoru-services__entry-detail">
+                        <span className="kyoru-services__position" data-position={discipline.position}>
+                          {positioning[discipline.position][servicesLocale]}
+                        </span>
+                        <p>{entry.summary}</p>
+                      </div>
+                      <ArrowUpRight aria-hidden="true" className="kyoru-services__arrow" />
+                    </div>
+                    <div className="kyoru-services__art" aria-hidden="true">
+                      <DisciplineGraphic discipline={id} />
+                    </div>
                   </Link>
-                </div>
-              </article>
-            );
-          })}
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </section>
 
-      <section aria-labelledby="services-contact-title" className="mx-auto w-full max-w-7xl px-4 pb-20 sm:px-6 lg:px-8 lg:pb-24">
-        <div className="akai-panel relative isolate overflow-hidden px-6 py-10 text-center sm:px-10 sm:py-12 lg:px-16 lg:py-14">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_50%_120%,rgba(179,23,47,0.3),transparent_48%),linear-gradient(135deg,rgba(10,10,14,0.82),rgba(4,4,6,0.94))]"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-10 bg-akai-grid bg-[length:30px_30px] opacity-[0.12] [mask-image:radial-gradient(circle_at_center,black_10%,transparent_78%)]"
-          />
-
-          <div className="mx-auto max-w-3xl animate-fade-up motion-reduce:animate-none">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-red-300">HABLEMOS DE TU PROYECTO</p>
-            <h2 id="services-contact-title" className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Cuéntanos qué quieres crear.
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-300 sm:text-base">
-              Comparte tu idea, objetivos y alcance inicial. Con esa información podremos identificar la línea de servicio más adecuada
-              para comenzar la conversación.
-            </p>
-            <Link
-              to="/contact"
-              className="akai-btn-primary mt-7 gap-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-            >
-              Presentar mi proyecto
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
+      <section className="kyoru-services__contact" aria-labelledby="services-contact-title">
+        <div className="kyoru-services__rail kyoru-services__contact-layout">
+          <h2 id="services-contact-title">{copy.contact}</h2>
+          <p>{copy.invitation}</p>
+          <Link to="/contact" className="kyoru-services__action">
+            {copy.contactAction} <ArrowUpRight aria-hidden="true" />
+          </Link>
         </div>
       </section>
     </div>
   );
-};
-
-export default Services;
+}

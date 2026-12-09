@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { matchPath } from 'react-router-dom';
 import { findDiscipline, servicePath } from '../data/disciplines';
+import { servicesEditorial, servicesLocale } from '../data/servicesEditorial';
 
 const SITE_URL = 'https://kyorustudio.com';
 const SOCIAL_IMAGE_URL = `${SITE_URL}/images/Kyoru/Logo%20Kyoru.png`;
@@ -20,13 +21,7 @@ const routeMetadata: Record<string, RouteMetadataEntry> = {
     language: 'en',
     locale: 'en_US',
   },
-  '/services': {
-    title: 'Servicios creativos y tecnológicos | Kyoru Studio',
-    description:
-      'Desarrollo web, modelado y experiencias 3D, animación y contenido digital para proyectos creativos y tecnológicos.',
-    language: 'es',
-    locale: 'es_CO',
-  },
+  '/services': servicesEditorial[servicesLocale].metadata,
   '/trabajos': {
     title: 'Proyectos y producciones originales | Kyoru Studio',
     description:
