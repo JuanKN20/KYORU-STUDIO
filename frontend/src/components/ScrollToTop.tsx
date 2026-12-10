@@ -41,7 +41,10 @@ const ScrollToTop: React.FC = () => {
           - (resized ? Math.min(Math.max(saved.context.top, 96), window.innerHeight / 2) : saved.context.top)
         : saved.y;
       window.scrollTo({ left: saved.x, top, behavior: 'instant' });
-      if (saved.focusId) document.getElementById(saved.focusId)?.focus({ preventScroll: true });
+      const focus = saved.focusId ? document.getElementById(saved.focusId) : null;
+      // Shared detail routes can reuse a focused link after its destination changes.
+      const fallback = navigation === 'POP' ? document.querySelector<HTMLElement>('[data-route-pop-focus]') : null;
+      (focus ?? fallback)?.focus({ preventScroll: true });
     } else {
       const target = hashTarget(hash);
       if (target) {
