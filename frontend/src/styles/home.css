@@ -650,6 +650,14 @@
     letter-spacing: -0.035em;
   }
 
+  /* The longer Spanish statement needs the full title rail at tablet sizes. */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .kyoru-immersive-hero:lang(es) .kyoru-immersive-hero__title-line--build {
+      margin-inline-start: 0;
+      width: 100%;
+    }
+  }
+
   .kyoru-immersive-hero__media {
     z-index: 2;
     grid-column: 2;

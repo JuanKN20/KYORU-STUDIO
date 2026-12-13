@@ -1,34 +1,30 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, ChevronDown, X } from "lucide-react";
+import { shellCopy as t } from "../data/shellCopy";
+import { useLocale, i18nPilot } from "../hooks/useLocale";
+import LanguageSelector from "./LanguageSelector";
 
 const businessLinks = [
-  { to: "/services", label: "Services" },
-  { to: "/trabajos", label: "Projects" },
-  { to: "/estudio", label: "Studio" },
-];
-
-const mobileLinks = [
-  { to: "/services", label: "Services" },
-  { to: "/trabajos", label: "Projects" },
-  { to: "/estudio", label: "Studio" },
-  { to: "/contact", label: "Let's Talk" },
-];
+  { to: "/services", label: "services" },
+  { to: "/trabajos", label: "projects" },
+  { to: "/estudio", label: "studio" },
+] as const;
+const mobileLinks = [...businessLinks, { to: "/contact", label: "talk" }] as const;
 
 const BRAND_NAME = "KYORU STUDIO";
-const BRAND_DESCRIPTOR = "ART × TECHNOLOGY × STORY";
 const DESKTOP_MEDIA_QUERY = "(min-width: 1024px)";
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 const DRAWER_TRANSITION_MS = 300;
 const NAVBAR_SCROLL_THRESHOLD = 28;
 const PROJECTS_CLOSE_DELAY_MS = 140;
 
-type BrandCopyProps = { compact?: boolean };
+type BrandCopyProps = { compact?: boolean; descriptor: string };
 
-const BrandCopy: React.FC<BrandCopyProps> = ({ compact = false }) => (
+const BrandCopy: React.FC<BrandCopyProps> = ({ compact = false, descriptor }) => (
   <div className={`kyoru-navbar__brand-copy${compact ? " kyoru-navbar__brand-copy--compact" : ""}`}>
     <p>{BRAND_NAME}</p>
-    <p>{BRAND_DESCRIPTOR}</p>
+    <p>{descriptor}</p>
   </div>
 );
 
@@ -38,6 +34,7 @@ const Navbar: React.FC = () => {
   const [isProjectsOpen, setProjectsOpen] = useState(false);
   const [isScrolled, setScrolled] = useState(() => typeof window !== "undefined" && window.scrollY > NAVBAR_SCROLL_THRESHOLD);
   const { pathname } = useLocation();
+  const { locale, link } = useLocale();
   const dialogId = useId();
   const projectsPanelId = useId();
   const previousPathnameRef = useRef(pathname);
@@ -224,15 +221,15 @@ const Navbar: React.FC = () => {
 
   return (
     <header className={`kyoru-navbar${isScrolled ? " is-scrolled" : ""}`}>
-      <nav className="kyoru-navbar__inner" aria-label="Primary navigation">
-        <Link to="/" className="kyoru-navbar__brand" aria-label="Go to the Kyoru Studio homepage">
+      <nav lang={locale} className="kyoru-navbar__inner" aria-label={t.primary[locale]}>
+        <Link to={link("/")} className="kyoru-navbar__brand" aria-label={t.goHome[locale]}>
           <span className="kyoru-navbar__mark">
             <img src="/images/Kyoru/Logo%20Kyoru.png" alt="" aria-hidden="true" width="44" height="44" />
           </span>
-          <BrandCopy />
+          <BrandCopy descriptor={t.descriptor[locale]} />
         </Link>
 
-        <div className="kyoru-navbar__desktop">
+        <div className={`kyoru-navbar__desktop${i18nPilot ? " has-language" : ""}`}>
           {businessLinks.map((item) =>
             item.to === "/trabajos" ? (
               <div
@@ -247,17 +244,17 @@ const Navbar: React.FC = () => {
                 }}
               >
                 <NavLink
-                  to={item.to}
+                  to={link(item.to)}
                   className={({ isActive }) => `kyoru-navbar__link${isActive ? " is-active" : ""}`}
                   onClick={closeProjects}
                 >
-                  <span className="kyoru-navbar__link-label">{item.label}</span>
+                  <span className="kyoru-navbar__link-label">{t[item.label][locale]}</span>
                 </NavLink>
                 <button
                   ref={projectsToggleRef}
                   type="button"
                   className="kyoru-navbar__projects-toggle"
-                  aria-label={`${isProjectsOpen ? "Close" : "Open"} Projects destinations`}
+                  aria-label={t[isProjectsOpen ? "closeProjects" : "openProjects"][locale]}
                   aria-expanded={isProjectsOpen}
                   aria-controls={projectsPanelId}
                   onClick={() => (isProjectsOpen ? closeProjects() : openProjects())}
@@ -266,21 +263,21 @@ const Navbar: React.FC = () => {
                 </button>
 
                 {isProjectsOpen ? (
-                  <div id={projectsPanelId} className="kyoru-projects-panel" aria-label="Project destinations">
+                  <div id={projectsPanelId} className="kyoru-projects-panel" aria-label={t.projectLinks[locale]}>
                     <div className="kyoru-projects-panel__heading" aria-hidden="true">
-                      <span>PROJECTS</span>
+                      <span>{t.projectHeading[locale]}</span>
                     </div>
-                    <Link to="/trabajos" className="kyoru-projects-panel__link" onClick={closeProjects}>
+                    <Link to={link('/trabajos')} className="kyoru-projects-panel__link" onClick={closeProjects}>
                       <span>
-                        <strong>Selected Work</strong>
-                        <small>Explore our projects</small>
+                        <strong>{t.work[locale]}</strong>
+                        <small>{t.openWork[locale]}</small>
                       </span>
                       <ArrowUpRight aria-hidden="true" />
                     </Link>
-                    <Link to="/trabajos/yorutsugi" className="kyoru-projects-panel__link" onClick={closeProjects}>
+                    <Link to={link('/trabajos/yorutsugi')} className="kyoru-projects-panel__link" onClick={closeProjects}>
                       <span>
-                        <strong>Kyoru Originals</strong>
-                        <small>Enter the world of YORUTSUGI</small>
+                        <strong>{t.originals[locale]}</strong>
+                        <small>{t.world[locale]}</small>
                       </span>
                       <ArrowUpRight aria-hidden="true" />
                     </Link>
@@ -290,33 +287,35 @@ const Navbar: React.FC = () => {
             ) : (
               <NavLink
                 key={item.to}
-                to={item.to}
+                to={link(item.to)}
                 className={({ isActive }) => `kyoru-navbar__link${isActive ? " is-active" : ""}`}
               >
-                <span className="kyoru-navbar__link-label">{item.label}</span>
+                <span className="kyoru-navbar__link-label">{t[item.label][locale]}</span>
               </NavLink>
             ),
           )}
           <NavLink
-            to="/contact"
+            to={link('/contact')}
             className={({ isActive }) => `kyoru-navbar__cta${isActive ? " is-active" : ""}`}
           >
-            <span>Let&apos;s Talk</span>
+            <span>{t.talk[locale]}</span>
             <ArrowUpRight aria-hidden="true" />
           </NavLink>
+          <LanguageSelector />
         </div>
 
         <button
           ref={menuButtonRef}
+          id="mobile-navigation-trigger"
           type="button"
           onClick={openDrawer}
           className="kyoru-navbar__menu-trigger"
-          aria-label="Open navigation menu"
+          aria-label={t.openMenu[locale]}
           aria-haspopup="dialog"
           aria-controls={dialogId}
           aria-expanded={isDrawerMounted}
         >
-          <span>MENU</span>
+          <span>{t.menu[locale]}</span>
           <span className="kyoru-navbar__menu-lines" aria-hidden="true">
             <i />
             <i />
@@ -328,7 +327,8 @@ const Navbar: React.FC = () => {
         <dialog
           ref={dialogRef}
           id={dialogId}
-          aria-label="Navigation menu"
+          aria-label={t.menuDialog[locale]}
+          lang={locale}
           className={`kyoru-menu${isDrawerVisible ? " is-visible" : ""}`}
           onCancel={(event) => {
             event.preventDefault();
@@ -341,37 +341,36 @@ const Navbar: React.FC = () => {
           }}
         >
           <div className="kyoru-menu__header">
-            <Link to="/" onClick={handleMobileNavigation} className="kyoru-menu__brand" aria-label="Go to the Kyoru Studio homepage">
+            <Link to={link("/")} onClick={handleMobileNavigation} className="kyoru-menu__brand" aria-label={t.goHome[locale]}>
               <span className="kyoru-navbar__mark">
                 <img src="/images/Kyoru/Logo%20Kyoru.png" alt="" aria-hidden="true" width="44" height="44" />
               </span>
-              <BrandCopy compact />
+              <BrandCopy compact descriptor={t.descriptor[locale]} />
             </Link>
             <button
               ref={closeButtonRef}
               type="button"
               onClick={() => closeDrawer(true)}
               className="kyoru-menu__close"
-              aria-label="Close navigation menu"
+              aria-label={t.closeMenu[locale]}
             >
-              <span>CLOSE</span>
+              <span>{t.close[locale]}</span>
               <X aria-hidden="true" />
             </button>
           </div>
 
-          <nav className="kyoru-menu__nav" aria-label="Mobile navigation">
+          <nav className="kyoru-menu__nav" aria-label={t.mobile[locale]}>
             <ul>
               {mobileLinks.map((item) => (
                 <li key={item.to}>
                   <NavLink
-                    to={item.to}
-                    end={item.to === "/"}
+                    to={link(item.to)}
                     className={({ isActive }) =>
                       `kyoru-menu__link${item.to === "/contact" ? " kyoru-menu__link--commercial" : ""}${isActive ? " is-active" : ""}`
                     }
                     onClick={handleMobileNavigation}
                   >
-                    <strong>{item.label}</strong>
+                    <strong>{t[item.label][locale]}</strong>
                     <ArrowRight aria-hidden="true" />
                   </NavLink>
                 </li>
@@ -379,7 +378,8 @@ const Navbar: React.FC = () => {
             </ul>
           </nav>
 
-          <Link to="/trabajos/yorutsugi" className="kyoru-menu__original" onClick={handleMobileNavigation}>
+          <LanguageSelector onNavigate={() => closeDrawer(false, true)} />
+          <Link to={link('/trabajos/yorutsugi')} className="kyoru-menu__original" onClick={handleMobileNavigation}>
             <span>ORIGINAL / 001</span>
             <strong>YORUTSUGI</strong>
             <ArrowRight aria-hidden="true" />

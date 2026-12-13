@@ -1,3 +1,5 @@
+import { serviceDisciplines, type ServiceDiscipline } from './servicesEditorial';
+
 type Position = 'commercial' | 'discussion' | 'original' | 'experimental';
 
 export const positioning = {
@@ -8,7 +10,7 @@ export const positioning = {
 } satisfies Record<Position, { en: string; es: string }>;
 
 type Discipline = {
-  id: string;
+  id: ServiceDiscipline;
   slug: string;
   position: Position;
   legacyAnchor?: string;
@@ -114,5 +116,58 @@ export const disciplines: readonly Discipline[] = [
   },
 ];
 
-export const servicePath = (slug: string) => `/services/${slug}`;
+export const servicePath = (slug: string) => `/services/${slug}` as const;
 export const findDiscipline = (slug: string | undefined) => disciplines.find((item) => item.slug === slug);
+
+const englishDetail = {
+  design: {
+    title: 'Design & Branding', description: 'Graphic design, visual identity and art direction that give a project character and coherence.',
+    capabilities: ['Graphic design', 'Visual identity', 'Branding', 'Art direction'],
+    scope: 'We start by discussing what the project needs: defining a visual language or applying it consistently across different pieces. Scope is assessed case by case.',
+    ctaLabel: 'Discuss a design project',
+  },
+  illustration: {
+    title: 'Illustration & Manga', description: 'Characters, illustrations and fictional worlds shaped through visual storytelling.',
+    capabilities: ['2D illustration', 'Manga', 'Character design', 'Concept art', 'Visual worldbuilding'],
+    scope: 'Illustration explores the character and atmosphere of a story. In manga, panel composition and sequencing also shape its rhythm. YORUTSUGI is an original production in development.',
+    ctaLabel: 'Explore YORUTSUGI',
+  },
+  '3d': {
+    title: '3D Modeling & Experiences', description: 'We create 3D assets, spaces and experiences to showcase products, visualize ideas and develop immersive digital concepts.',
+    capabilities: ['3D modeling', '3D visualization and rendering', 'Digital environments', 'Interactive 3D experiences'],
+    scope: 'Creating an object or environment, producing a rendered visualization and exploring an interactive experience are distinct scopes. The format depends on the intended use.',
+    ctaLabel: 'Discuss a 3D project',
+  },
+  motion: {
+    title: 'Animation & Digital Content', description: 'We bring ideas and messages to life through visual pieces for brands, products and creative projects.',
+    capabilities: ['2D and 3D animation', 'Motion graphics', 'Audiovisual pieces', 'Digital and animated visual content'],
+    scope: 'Our approach brings visual direction, movement and rhythm together. Duration, medium and what the piece needs to communicate guide the scope of production.',
+    ctaLabel: 'Discuss an animation project',
+  },
+  games: {
+    title: 'Games & Interactive Experiences', description: 'Experimental research and development in game prototypes, interactive narratives and playable worlds.',
+    capabilities: ['Game prototyping', 'Interactive narratives', 'Exploring game engines and technologies'],
+    scope: 'This practice explores how player decisions, rules and digital space can contribute to a narrative experience. It is not a commercial service or a catalog of finished games.',
+  },
+} satisfies { [K in Exclude<ServiceDiscipline, 'digital'>]: Omit<Discipline['detail'], 'cta'> & (K extends 'games' ? { ctaLabel?: never } : { ctaLabel: string }) };
+
+export function localizedDetail(item: Discipline, locale: 'en' | 'es'): Discipline['detail'] {
+  if (locale === 'es' || item.id === 'digital') return item.detail;
+  const { ctaLabel, ...copy } = { ctaLabel: undefined, ...englishDetail[item.id] };
+  return { ...copy, cta: item.detail.cta && ctaLabel ? { to: item.detail.cta.to, label: ctaLabel } : undefined };
+}
+
+type HomeCopy = Omit<Discipline['home'], 'title'>;
+
+const homeSpanish = {
+  digital: { description: 'Sitios, interfaces y experiencias digitales pensados para quienes los usan.', areas: ['Desarrollo web', 'UI/UX', 'Interfaces', 'Experiencias digitales interactivas'], headline: 'Ideas que se vuelven interactivas.', panel: 'Sitios, interfaces y productos digitales donde el diseño y el desarrollo crean experiencias con sentido.', explore: 'Explorar Digital y Web' },
+  design: { description: 'El diseño gráfico, la identidad y la dirección artística dan coherencia visual a un proyecto.', areas: ['Diseño gráfico', 'Identidad visual', 'Branding', 'Dirección artística'], headline: 'Identidad con intención.', panel: 'Identidades visuales y sistemas de diseño que aportan carácter propio y coherencia creativa a cada proyecto.', explore: 'Explorar Diseño e Identidad Visual' },
+  illustration: { description: 'La ilustración y el diseño de personajes dan forma visual a ideas narrativas, del arte conceptual al manga y la creación de mundos.', areas: ['Ilustración 2D', 'Manga', 'Diseño de personajes', 'Arte conceptual', 'Creación visual de mundos'], headline: 'Historias que nacen del dibujo.', panel: 'Personajes, ilustraciones y mundos de ficción creados mediante la narrativa visual y la dirección artística original.', explore: 'Explorar Ilustración y Manga' },
+  '3d': { description: 'Modelos, entornos e imágenes renderizadas convierten ideas espaciales en escenas y experiencias digitales.', areas: ['Modelado 3D', 'Entornos', 'Renderizado', 'Visualización digital', 'Experiencias 3D'], headline: 'Damos dimensión a la imaginación.', panel: 'Objetos, entornos y visualizaciones digitales que dan forma tangible a ideas espaciales.', explore: 'Explorar 3D y Visualización' },
+  motion: { description: 'La animación, los gráficos en movimiento y la producción audiovisual reúnen oficio visual, ritmo y narrativa.', areas: ['Animación 2D', 'Animación 3D', 'Gráficos en movimiento', 'Producción audiovisual', 'Contenido animado'], headline: 'Historias que cobran vida.', panel: 'Imágenes animadas y experiencias audiovisuales que conectan el trabajo visual, el movimiento y la narrativa.', explore: 'Explorar Animación y Movimiento' },
+  games: { description: 'Un espacio de exploración y desarrollo: prototipos de juegos y experiencias jugables creados mediante experimentación.', areas: ['Exploración de desarrollo de juegos', 'Prototipos interactivos', 'Experiencias jugables', 'Creación con motores de juegos'], headline: 'Mundos hechos para experimentar.', panel: 'Una práctica experimental de prototipos de juegos, narrativas interactivas y mundos digitales jugables.', explore: 'Explorar Videojuegos e Interactividad' },
+} satisfies Record<(typeof serviceDisciplines)[number], HomeCopy>;
+
+export function homeDisciplineCopy(item: Discipline, locale: 'en' | 'es', spanishTitle: string) {
+  return locale === 'es' ? { ...homeSpanish[item.id], title: spanishTitle } : item.home;
+}

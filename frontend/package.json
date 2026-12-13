@@ -6,10 +6,13 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit --project tsconfig.app.json && tsc --noEmit --project tsconfig.node.json",
-    "build": "npm run typecheck && vite build",
+    "build": "npm run build:i18n:workers",
+    "build:i18n:preview": "npm run typecheck && vite build --mode i18n-preview",
+    "build:i18n:candidate": "npm run typecheck && vite build --mode i18n-candidate",
+    "build:i18n:workers": "npm run typecheck && node build/workersBuild.mjs",
     "lint": "eslint .",
     "validate": "npm run lint && npm run build",
-    "preview": "vite preview"
+    "preview": "vite preview --outDir dist-i18n-workers"
   },
   "dependencies": {
     "lucide-react": "^0.542.0",

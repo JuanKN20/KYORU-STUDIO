@@ -1,3 +1,5 @@
+import { homeCopy as t } from '../data/homeCopy';
+import { useLocale } from '../hooks/useLocale';
 import { useEffect, useRef, useState } from 'react';
 
 // Supply only approved media in the multimedia phase. Omitted today: no request or fake controls.
@@ -9,6 +11,7 @@ type ShowreelMedia = {
 };
 
 export default function HomeShowreel({ media }: { media?: ShowreelMedia }) {
+  const { locale } = useLocale();
   const stage = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [status, setStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
@@ -28,28 +31,28 @@ export default function HomeShowreel({ media }: { media?: ShowreelMedia }) {
     <section className="kyoru-showreel" aria-labelledby="home-showreel-title">
       <div className="kyoru-screening">
         <header className="kyoru-screening__header">
-          <h2 id="home-showreel-title">KYORU <span>IN MOTION.</span></h2>
-          <p>Image, sound and motion brought together as a single experience.</p>
+          <h2 id="home-showreel-title">KYORU <span>{t.motion[locale]}</span></h2>
+          <p>{t.motionIntro[locale]}</p>
         </header>
         <div ref={stage} className="kyoru-screening__stage" data-kyoru-media-slot="showreel" data-media-state={media ? status : 'pending'}>
           {media ? (
             <>
-              <video key={media.src} ref={video} controls playsInline preload="none" poster={media.poster} aria-label="Kyoru Studio official showreel" aria-describedby="showreel-alternative"
+              <video key={media.src} ref={video} controls playsInline preload="none" poster={media.poster} aria-label={t.officialName[locale]} aria-describedby="showreel-alternative"
                 onLoadStart={() => setStatus('loading')} onLoadedData={() => setStatus('ready')} onError={() => setStatus('error')}>
                 <source src={media.src} />
                 {media.captions.map((track) => <track key={track.language} kind="captions" src={track.src} srcLang={track.language} label={track.label} />)}
                 Your browser does not support embedded video.
               </video>
-              <p className="kyoru-screening__feedback" role="status">{status === 'loading' ? 'Loading the showreel…' : status === 'error' ? 'The showreel could not be loaded. Please try again later.' : ''}</p>
+              <p className="kyoru-screening__feedback" role="status">{status === 'loading' ? t.loadingFilm[locale] : status === 'error' ? t.failedFilm[locale] : ''}</p>
             </>
           ) : (
             <div className="kyoru-screening__pending">
-              <p className="kyoru-screening__status">OFFICIAL SHOWREEL<br /><strong>IN DEVELOPMENT</strong></p>
+              <p className="kyoru-screening__status">{t.official[locale]}<br /><strong>{t.reelDeveloping[locale]}</strong></p>
             </div>
           )}
         </div>
         <div className="kyoru-screening__notes">
-          <p id="showreel-alternative">{media ? media.alternative : 'Our official showreel is in development. There is no reel available to play yet.'}</p>
+          <p id="showreel-alternative">{media ? media.alternative : t.reelPending[locale]}</p>
         </div>
       </div>
     </section>

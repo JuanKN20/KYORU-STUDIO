@@ -1,5 +1,7 @@
 import React, { useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import Link from '../components/PilotLink';
+import { i18nPilot, useLocale } from '../hooks/useLocale';
+import { contactCopy, contactOfficialServices, contactOptions, contactSubjects } from '../data/contactCopy';
 import { ArrowRight, Check, Mail, Send } from 'lucide-react';
 import { createContactMessage, isApiRequestError } from '../services/api';
 
@@ -10,7 +12,9 @@ type ContactFormState = {
   message: string;
 };
 
-type ContactFormErrors = Partial<Record<keyof ContactFormState, string>>;
+type ValidationMessage = 'nameRequired' | 'emailRequired' | 'emailInvalid' | 'messageRequired' | 'messageShort';
+type SubmissionMessage = 'generic' | 'timeout' | 'network' | 'rate' | 'rejected' | 'fixFields';
+type ContactFormErrors = Partial<Record<keyof ContactFormState, ValidationMessage>>;
 
 const initialFormState: ContactFormState = {
   name: '',
@@ -19,45 +23,31 @@ const initialFormState: ContactFormState = {
   message: '',
 };
 
-const interestOptions = [
-  'Desarrollo Web',
-  'Modelado y Experiencias 3D',
-  'Animación y Contenido Digital',
-  'Proyecto multidisciplinario',
-  'Consulta general',
-];
-
-const officialServices = [
-  'Desarrollo Web',
-  'Modelado y Experiencias 3D',
-  'Animación y Contenido Digital',
-];
-
 const MIN_MESSAGE_LENGTH = 20;
 const LONG_REQUEST_NOTICE_MS = 8000;
 
-function getSubmissionErrorMessage(error: unknown): string {
+function getSubmissionErrorMessage(error: unknown): SubmissionMessage {
   if (!isApiRequestError(error)) {
-    return 'No pudimos confirmar el envío. Tus datos permanecen en el formulario; inténtalo nuevamente más tarde.';
+    return 'generic';
   }
 
   if (error.kind === 'timeout') {
-    return 'El servidor no respondió dentro del tiempo esperado. Tus datos permanecen en el formulario; antes de reintentar, espera un momento para evitar un envío duplicado.';
+    return 'timeout';
   }
 
   if (error.kind === 'network') {
-    return 'No pudimos conectar con el servidor. Tus datos permanecen en el formulario; revisa tu conexión antes de intentarlo nuevamente.';
+    return 'network';
   }
 
   if (error.status === 429) {
-    return 'Se alcanzó el límite temporal de envíos. Espera 15 minutos antes de intentarlo nuevamente.';
+    return 'rate';
   }
 
   if (error.status === 400 || error.status === 413) {
-    return 'El servidor rechazó el contenido del formulario. Revisa la longitud y el formato de los campos antes de intentarlo nuevamente.';
+    return 'rejected';
   }
 
-  return 'No pudimos confirmar el envío. Tus datos permanecen en el formulario; inténtalo nuevamente más tarde.';
+  return 'generic';
 }
 
 function isValidEmail(value: string): boolean {
@@ -71,31 +61,34 @@ function validateForm(values: ContactFormState): ContactFormErrors {
   const message = values.message.trim();
 
   if (!name) {
-    errors.name = 'El nombre es obligatorio.';
+    errors.name = 'nameRequired';
   }
 
   if (!email) {
-    errors.email = 'El correo electrónico es obligatorio.';
+    errors.email = 'emailRequired';
   } else if (!isValidEmail(email)) {
-    errors.email = 'Ingresa un correo electrónico válido.';
+    errors.email = 'emailInvalid';
   }
 
   if (!message) {
-    errors.message = 'El mensaje es obligatorio.';
+    errors.message = 'messageRequired';
   } else if (message.length < MIN_MESSAGE_LENGTH) {
-    errors.message = `El mensaje debe tener al menos ${MIN_MESSAGE_LENGTH} caracteres.`;
+    errors.message = 'messageShort';
   }
 
   return errors;
 }
 
 const Contact: React.FC = () => {
+  const { locale: pathLocale } = useLocale();
+  const locale = i18nPilot ? pathLocale : 'es';
+  const t = (key: keyof typeof contactCopy) => contactCopy[key][locale].replace('{min}', String(MIN_MESSAGE_LENGTH));
   const [form, setForm] = useState<ContactFormState>(initialFormState);
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [loading, setLoading] = useState(false);
   const [takingLonger, setTakingLonger] = useState(false);
-  const [successMessage, setSuccessMessage] = useState('');
-  const [errorMessage, setErrorMessage] = useState('');
+  const [success, setSuccess] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<SubmissionMessage | ''>('');
   const statusRef = useRef<HTMLDivElement>(null);
   const submittingRef = useRef(false);
 
@@ -108,7 +101,7 @@ const Contact: React.FC = () => {
       ...previous,
       [field]: undefined,
     }));
-    setSuccessMessage('');
+    setSuccess(false);
     setErrorMessage('');
   };
 
@@ -123,8 +116,8 @@ const Contact: React.FC = () => {
     const nextErrors = validateForm(form);
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
-      setSuccessMessage('');
-      setErrorMessage('Revisa los campos marcados para continuar.');
+      setSuccess(false);
+      setErrorMessage('fixFields');
 
       const firstInvalidField = (['name', 'email', 'message'] as const).find((field) => nextErrors[field]);
       if (firstInvalidField) {
@@ -134,7 +127,7 @@ const Contact: React.FC = () => {
     }
 
     setErrors({});
-    setSuccessMessage('');
+    setSuccess(false);
     setErrorMessage('');
     submittingRef.current = true;
     setLoading(true);
@@ -150,7 +143,7 @@ const Contact: React.FC = () => {
         message: form.message.trim(),
         subject: form.subject || undefined,
       });
-      setSuccessMessage('Recibimos tu mensaje correctamente. Gracias por compartir tu proyecto con Kyoru Studio.');
+      setSuccess(true);
       setForm(initialFormState);
       focusStatusMessage();
     } catch (error) {
@@ -165,7 +158,7 @@ const Contact: React.FC = () => {
   };
 
   return (
-    <div className="w-full overflow-hidden">
+    <div lang={locale} className="w-full overflow-hidden">
       <header className="relative isolate overflow-hidden pt-28 sm:pt-32 lg:pt-36" aria-labelledby="contact-page-title">
         <div
           aria-hidden="true"
@@ -182,17 +175,18 @@ const Contact: React.FC = () => {
             <div className="min-w-0 animate-fade-up motion-reduce:animate-none">
               <div className="flex items-center gap-3">
                 <div aria-hidden="true" className="akai-hud-line" />
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-red-300">HABLEMOS</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-red-300">{t('talk')}</p>
               </div>
               <h1
                 id="contact-page-title"
+                tabIndex={-1}
+                data-route-focus=""
                 className="mt-6 max-w-4xl break-words text-[2.45rem] font-black leading-[1.07] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.5rem] xl:text-6xl"
               >
-                Cuéntanos qué quieres crear.
+                {t('title')}
               </h1>
               <p className="mt-6 max-w-3xl text-base leading-relaxed text-zinc-300 sm:text-lg">
-                Comparte tu idea, necesidad o proyecto. Revisaremos el contexto para comprender qué dirección creativa y tecnológica
-                puede tener sentido como punto de partida.
+                {t('intro')}
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -200,14 +194,14 @@ const Contact: React.FC = () => {
                   href="#contact-form"
                   className="akai-btn-primary w-full gap-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto"
                 >
-                  Presentar un proyecto
+                  {t('present')}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <Link
                   to="/services"
                   className="akai-btn-secondary w-full motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto"
                 >
-                  Explorar servicios
+                  {t('explore')}
                 </Link>
               </div>
             </div>
@@ -218,15 +212,15 @@ const Contact: React.FC = () => {
                 className="absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,rgba(255,59,92,0.14),transparent_44%)]"
               />
               <div className="relative">
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-red-300">ÁREAS DE INTERÉS</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-red-300">{t('areas')}</p>
                 <h2 id="contact-services-title" className="mt-3 text-xl font-bold leading-snug text-white sm:text-2xl">
-                  Tres disciplinas para abordar necesidades digitales.
+                  {t('areasTitle')}
                 </h2>
                 <ul className="mt-6 space-y-3">
-                  {officialServices.map((service) => (
+                  {contactOfficialServices.map((service) => (
                     <li key={service} className="flex items-center gap-3 rounded-2xl border border-red-900/40 bg-black/30 px-4 py-3">
                       <Check className="h-4 w-4 shrink-0 text-red-300" aria-hidden="true" />
-                      <span className="text-sm font-semibold text-zinc-100">{service}</span>
+                      <span className="text-sm font-semibold text-zinc-100">{contactOptions[service][locale]}</span>
                     </li>
                   ))}
                 </ul>
@@ -240,35 +234,35 @@ const Contact: React.FC = () => {
         <aside className="min-w-0 lg:sticky lg:top-28" aria-labelledby="contact-guidance-title">
           <div className="flex items-center gap-3">
             <div aria-hidden="true" className="akai-hud-line" />
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-red-300">PUNTO DE PARTIDA</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-red-300">{t('start')}</p>
           </div>
           <h2 id="contact-guidance-title" className="akai-section-title mt-3">
-            La información esencial para comenzar.
+            {t('guidance')}
           </h2>
           <p className="akai-section-subtitle leading-relaxed">
-            No necesitas tener todo resuelto. Un contexto claro ayuda a comprender mejor la necesidad y el alcance inicial.
+            {t('guidanceIntro')}
           </p>
 
           <ol className="mt-8 space-y-4">
             <li className="akai-panel flex gap-4 p-5">
               <span className="text-sm font-black tracking-[0.18em] text-red-300">01</span>
               <div>
-                <h3 className="font-semibold text-white">Explica el objetivo</h3>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-300">Qué necesitas crear, mejorar o comunicar.</p>
+                <h3 className="font-semibold text-white">{t('goal')}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-300">{t('goalBody')}</p>
               </div>
             </li>
             <li className="akai-panel flex gap-4 p-5">
               <span className="text-sm font-black tracking-[0.18em] text-red-300">02</span>
               <div>
-                <h3 className="font-semibold text-white">Comparte el contexto</h3>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-300">En qué etapa se encuentra la idea y a quién busca servir.</p>
+                <h3 className="font-semibold text-white">{t('context')}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-300">{t('contextBody')}</p>
               </div>
             </li>
             <li className="akai-panel flex gap-4 p-5">
               <span className="text-sm font-black tracking-[0.18em] text-red-300">03</span>
               <div>
-                <h3 className="font-semibold text-white">Añade referencias útiles</h3>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-300">Alcance conocido, requisitos o decisiones ya tomadas.</p>
+                <h3 className="font-semibold text-white">{t('references')}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-300">{t('referencesBody')}</p>
               </div>
             </li>
           </ol>
@@ -276,7 +270,7 @@ const Contact: React.FC = () => {
           <div className="mt-6 rounded-2xl border border-red-900/40 bg-black/30 p-5">
             <p className="flex items-start gap-3 text-sm leading-relaxed text-zinc-300">
               <Mail className="mt-0.5 h-4 w-4 shrink-0 text-red-300" aria-hidden="true" />
-              El formulario es el canal principal para iniciar una conversación con Kyoru Studio.
+              {t('channel')}
             </p>
           </div>
 
@@ -285,28 +279,28 @@ const Contact: React.FC = () => {
               to="/services"
               className="akai-btn-secondary w-full motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
-              Ver servicios
+              {t('services')}
             </Link>
             <Link
               to="/trabajos"
               className="akai-btn-secondary w-full motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
-              Ver proyectos
+              {t('projects')}
             </Link>
           </div>
         </aside>
 
         <section id="contact-form" aria-labelledby="contact-form-title" className="akai-panel scroll-mt-28 p-5 sm:p-7 lg:p-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-red-300">FORMULARIO DE CONTACTO</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-red-300">{t('form')}</p>
             <h2 id="contact-form-title" className="mt-3 text-2xl font-bold text-white sm:text-3xl">
-              Presenta tu proyecto.
+              {t('formTitle')}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-zinc-300 sm:text-base">
-              Completa los campos obligatorios y utiliza el mensaje para compartir el contexto disponible.
+              {t('formIntro')}
             </p>
             <p className="mt-3 text-xs text-zinc-400">
-              <span aria-hidden="true" className="text-red-300">*</span> Campos obligatorios
+              <span aria-hidden="true" className="text-red-300">*</span> {t('required')}
             </p>
           </div>
 
@@ -314,7 +308,7 @@ const Contact: React.FC = () => {
             <div className="grid gap-5 sm:grid-cols-2">
               <div className="min-w-0">
                 <label htmlFor="contact-name" className="mb-2 block text-xs font-semibold uppercase tracking-wide text-zinc-300">
-                  Nombre <span aria-hidden="true" className="text-red-300">*</span>
+                  {t('name')} <span aria-hidden="true" className="text-red-300">*</span>
                 </label>
                 <input
                   id="contact-name"
@@ -330,14 +324,14 @@ const Contact: React.FC = () => {
                 />
                 {errors.name ? (
                   <p id="contact-name-error" className="mt-2 text-xs text-red-200">
-                    {errors.name}
+                    {t(errors.name)}
                   </p>
                 ) : null}
               </div>
 
               <div className="min-w-0">
                 <label htmlFor="contact-email" className="mb-2 block text-xs font-semibold uppercase tracking-wide text-zinc-300">
-                  Correo electrónico <span aria-hidden="true" className="text-red-300">*</span>
+                  {t('email')} <span aria-hidden="true" className="text-red-300">*</span>
                 </label>
                 <input
                   id="contact-email"
@@ -354,7 +348,7 @@ const Contact: React.FC = () => {
                 />
                 {errors.email ? (
                   <p id="contact-email-error" className="mt-2 text-xs text-red-200">
-                    {errors.email}
+                    {t(errors.email)}
                   </p>
                 ) : null}
               </div>
@@ -362,7 +356,7 @@ const Contact: React.FC = () => {
 
             <div>
               <label htmlFor="contact-subject" className="mb-2 block text-xs font-semibold uppercase tracking-wide text-zinc-300">
-                Área de interés <span className="normal-case tracking-normal text-zinc-500">(opcional)</span>
+                {t('interest')} <span className="normal-case tracking-normal text-zinc-500">{t('optional')}</span>
               </label>
               <select
                 id="contact-subject"
@@ -371,10 +365,10 @@ const Contact: React.FC = () => {
                 onChange={(event) => handleChange('subject', event.target.value)}
                 className="min-h-12 w-full rounded-xl border border-red-900/40 bg-black/45 px-4 py-3 text-sm text-white outline-none transition motion-reduce:transition-none focus:border-red-500/70 focus-visible:ring-2 focus-visible:ring-red-400/70"
               >
-                <option value="">Selecciona un área</option>
-                {interestOptions.map((option) => (
+                <option value="">{t('choose')}</option>
+                {contactSubjects.map((option) => (
                   <option key={option} value={option}>
-                    {option}
+                    {contactOptions[option][locale]}
                   </option>
                 ))}
               </select>
@@ -382,7 +376,7 @@ const Contact: React.FC = () => {
 
             <div>
               <label htmlFor="contact-message" className="mb-2 block text-xs font-semibold uppercase tracking-wide text-zinc-300">
-                Mensaje <span aria-hidden="true" className="text-red-300">*</span>
+                {t('message')} <span aria-hidden="true" className="text-red-300">*</span>
               </label>
               <textarea
                 id="contact-message"
@@ -397,16 +391,16 @@ const Contact: React.FC = () => {
                 className="min-h-44 w-full resize-y rounded-xl border border-red-900/40 bg-black/45 px-4 py-3 text-sm leading-relaxed text-white outline-none transition motion-reduce:transition-none focus:border-red-500/70 focus-visible:ring-2 focus-visible:ring-red-400/70"
               />
               <p id="contact-message-help" className="mt-2 text-xs text-zinc-500">
-                Mínimo {MIN_MESSAGE_LENGTH} caracteres.
+                {t('messageHelp')}
               </p>
               {errors.message ? (
                 <p id="contact-message-error" className="mt-2 text-xs text-red-200">
-                  {errors.message}
+                  {t(errors.message)}
                 </p>
               ) : null}
             </div>
 
-            {successMessage || errorMessage ? (
+            {success || errorMessage ? (
               <div
                 ref={statusRef}
                 tabIndex={-1}
@@ -418,13 +412,13 @@ const Contact: React.FC = () => {
                     : 'border-emerald-500/45 bg-emerald-950/30 text-emerald-100'
                 }`}
               >
-                {errorMessage || successMessage}
+                {errorMessage ? t(errorMessage) : t('success')}
               </div>
             ) : null}
 
             {loading && takingLonger ? (
               <p role="status" aria-live="polite" className="text-sm leading-relaxed text-zinc-300">
-                El servidor sigue procesando el mensaje y puede estar iniciándose. Mantén esta página abierta; el envío continúa en curso.
+                {t('takingLonger')}
               </p>
             ) : null}
 
@@ -433,7 +427,7 @@ const Contact: React.FC = () => {
               disabled={loading}
               className="akai-btn-primary min-h-12 w-full gap-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70"
             >
-              {loading ? 'Enviando mensaje…' : 'Enviar mensaje'}
+              {loading ? t('sending') : t('send')}
               <Send className="h-4 w-4" aria-hidden="true" />
             </button>
           </form>

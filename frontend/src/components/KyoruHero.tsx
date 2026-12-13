@@ -1,5 +1,7 @@
+import { homeCopy as t } from '../data/homeCopy';
+import { useLocale } from '../hooks/useLocale';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import Link from './PilotLink';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import KyoruIntro from './KyoruIntro';
 
@@ -23,6 +25,7 @@ const shouldPlayAmbientVideo = () => {
 };
 
 const KyoruHero: React.FC = () => {
+  const { locale } = useLocale();
   const [introActive, setIntroActive] = useState(shouldPlayKyoruIntro);
   const [heroVideoPlaying, setHeroVideoPlaying] = useState(false);
   const [ambientVideoAllowed, setAmbientVideoAllowed] = useState(shouldPlayAmbientVideo);
@@ -149,12 +152,12 @@ const KyoruHero: React.FC = () => {
 
         <div className="kyoru-immersive-hero__inner">
           <div className="kyoru-immersive-hero__title-frame">
-            <h1 id="home-hero-title" className="kyoru-immersive-hero__title">
+            <h1 id="home-hero-title" tabIndex={-1} data-route-focus="" className="kyoru-immersive-hero__title">
               <span className="kyoru-immersive-hero__title-line kyoru-immersive-hero__title-line--imagine">
-                <span>IMAGINE</span> <span>BEYOND.</span>
+                <span>{t.imagine[locale]}</span> <span>{t.beyond[locale]}</span>
               </span>
               <span className="kyoru-immersive-hero__title-line kyoru-immersive-hero__title-line--build">
-                <span>BUILD</span> <span>WHAT&apos;S</span> <span>NEXT.</span>
+                <span>{t.build[locale]}</span> <span>{t.whats[locale]}</span> <span>{t.next[locale]}</span>
               </span>
             </h1>
           </div>
@@ -166,8 +169,8 @@ const KyoruHero: React.FC = () => {
           >
             <div className="kyoru-immersive-hero__media-frame">
               <div className="kyoru-immersive-hero__fallback">
-                <span className="kyoru-immersive-hero__fallback-word kyoru-immersive-hero__fallback-word--unknown">UNKNOWN</span>
-                <span className="kyoru-immersive-hero__fallback-word kyoru-immersive-hero__fallback-word--real">REAL</span>
+                <span className="kyoru-immersive-hero__fallback-word kyoru-immersive-hero__fallback-word--unknown">{t.unknown[locale]}</span>
+                <span className="kyoru-immersive-hero__fallback-word kyoru-immersive-hero__fallback-word--real">{t.real[locale]}</span>
                 <span className="kyoru-immersive-hero__fallback-origin" />
                 <span className="kyoru-immersive-hero__fallback-line" />
               </div>
@@ -189,33 +192,32 @@ const KyoruHero: React.FC = () => {
 
           <div className="kyoru-immersive-hero__support">
             <p className="kyoru-immersive-hero__copy">
-              <span>Some ideas refuse to stay imaginary.</span>
+              <span>{t.ideas[locale]}</span>
               <span>
-                We shape them through design, code, motion and storytelling — building digital experiences and original worlds
-                with purpose, character and craft.
+                {t.shape[locale]}
               </span>
             </p>
 
             <div className="kyoru-immersive-hero__actions">
               <Link to="/trabajos" className="kyoru-action kyoru-action--explore">
-                <span>EXPLORE OUR WORK</span>
+                <span>{t.exploreWork[locale]}</span>
                 <span className="kyoru-action__line" aria-hidden="true" />
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link to="/contact" className="kyoru-action kyoru-action--commercial">
-                <span>START A PROJECT</span>
+                <span>{t.startProject[locale]}</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
             <button type="button" className="kyoru-motion-control" aria-pressed={motionPaused} onClick={() => setMotionPaused((paused) => !paused)}>
-              {motionPaused ? 'RESUME HERO MOTION' : 'PAUSE HERO MOTION'}
+              {motionPaused ? t.resume[locale] : t.pause[locale]}
             </button>
           </div>
 
           <div className="kyoru-immersive-hero__handoff" aria-hidden="true">
-            <span>THE UNKNOWN</span>
+            <span>{t.theUnknown[locale]}</span>
             <i />
-            <span>BECOMES REAL</span>
+            <span>{t.becomesReal[locale]}</span>
           </div>
         </div>
       </div>

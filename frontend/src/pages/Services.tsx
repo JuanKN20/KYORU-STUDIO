@@ -1,27 +1,29 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import Link from '../components/PilotLink';
 import { disciplines, positioning, servicePath } from '../data/disciplines';
-import { serviceDisciplines, servicesEditorial, servicesLocale } from '../data/servicesEditorial';
+import { serviceDisciplines, servicesEditorial } from '../data/servicesEditorial';
+import { useLocale } from '../hooks/useLocale';
 import { DisciplineGraphic } from '../components/ServicesGraphics';
 import ServicesHeroFilm from '../components/ServicesHeroFilm';
 import '../styles/services.css';
 
-const copy = servicesEditorial[servicesLocale];
 const modules = serviceDisciplines.map((id) => ({
   id,
   discipline: disciplines.find((item) => item.id === id),
 }));
 
 export default function Services() {
+  const { locale } = useLocale();
+  const copy = servicesEditorial[locale];
   const [filmTools, setFilmTools] = useState<HTMLDivElement | null>(null);
 
   return (
-    <div className="kyoru-services" lang={servicesLocale}>
+    <div className="kyoru-services" lang={locale}>
       <header className="kyoru-services__hero" aria-labelledby="services-page-title">
         <div className="kyoru-services__rail kyoru-services__hero-layout">
           <div className="kyoru-services__intro">
-            <h1 id="services-page-title">{copy.hero[0]} <strong>{copy.hero[1]}</strong></h1>
+            <h1 id="services-page-title" tabIndex={-1} data-route-focus="">{copy.hero[0]} <strong>{copy.hero[1]}</strong></h1>
             <p>{copy.intro}</p>
             <div className="kyoru-services__actions">
               <Link to="#servicios" className="kyoru-services__action">
@@ -33,7 +35,7 @@ export default function Services() {
             </div>
           </div>
         </div>
-        <ServicesHeroFilm locale={servicesLocale} tools={filmTools} />
+        <ServicesHeroFilm locale={locale} tools={filmTools} />
       </header>
 
       <section className="kyoru-services__index" aria-labelledby="services-categories-title">
@@ -73,7 +75,7 @@ export default function Services() {
                       <h3 id={titleId}>{entry.title}</h3>
                       <div id={summaryId} className="kyoru-services__entry-detail">
                         <span className="kyoru-services__position" data-position={discipline.position}>
-                          {positioning[discipline.position][servicesLocale]}
+                          {positioning[discipline.position][locale]}
                         </span>
                         <p>{entry.summary}</p>
                       </div>

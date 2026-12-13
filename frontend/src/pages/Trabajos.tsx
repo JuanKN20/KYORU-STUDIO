@@ -1,27 +1,21 @@
+import { publicCopy } from '../data/remainingPublicCopy';
+import { i18nPilot, useLocale } from '../hooks/useLocale';
 import React from 'react';
-import { Link } from 'react-router-dom';
+import type { Locale } from '../data/locales';
+import Link from '../components/PilotLink';
 import { ArrowRight, BookOpen, Layers3, Sparkles } from 'lucide-react';
 import YorutsugiArtwork from '../components/YorutsugiArtwork';
-import { yorutsugi } from '../data/yorutsugi';
-
-type PortfolioProduction = {
-  title: string;
-  route: string;
-  label: string;
-  editorialStatus: string;
-  description: string;
-  format: string;
-  genres: string[];
-};
+import { yorutsugi, yorutsugiEditorial } from '../data/yorutsugi';
 
 type ProductionArtwork = React.ComponentType<{
   className?: string;
   priority?: boolean;
+  locale?: Locale;
 }>;
 
 type PortfolioEntry = {
   id: string;
-  production: PortfolioProduction;
+  production: Pick<typeof yorutsugi, 'title' | 'route'>;
   Artwork: ProductionArtwork;
 };
 
@@ -35,44 +29,49 @@ const portfolioEntries: PortfolioEntry[] = [
 
 const FeaturedProductionCard: React.FC<{ entry: PortfolioEntry }> = ({ entry }) => {
   const { production, Artwork } = entry;
+  const { locale: current } = useLocale();
+  const locale = i18nPilot ? current : 'es';
+  const t = publicCopy('projects', locale);
+  const editorial = yorutsugiEditorial[locale];
   const headingId = `portfolio-${entry.id}-title`;
 
   return (
     <article aria-labelledby={headingId} className="akai-panel overflow-hidden p-4 sm:p-6 lg:p-8">
       <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(20rem,0.92fr)] lg:items-center lg:gap-12">
-        <Artwork className="min-h-[24rem] sm:min-h-[30rem]" />
+        <Artwork locale={locale} className="min-h-[24rem] sm:min-h-[30rem]" />
 
         <div className="min-w-0 px-1 pb-2 sm:px-2 lg:px-0">
           <div className="flex flex-wrap gap-2">
-            <span className="akai-chip">{production.label}</span>
-            <span className="akai-chip">{production.editorialStatus}</span>
+            <span className="akai-chip">{editorial.label}</span>
+            <span className="akai-chip">{editorial.editorialStatus}</span>
           </div>
 
           <h3 id={headingId} className="mt-6 break-words text-4xl font-black tracking-[-0.04em] text-white sm:text-5xl">
             {production.title}
           </h3>
-          <p className="mt-5 text-sm leading-relaxed text-zinc-300 sm:text-base">{production.description}</p>
+          <p className="mt-5 text-sm leading-relaxed text-zinc-300 sm:text-base">{editorial.description}</p>
 
           <dl className="mt-7 grid gap-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
             <div className="rounded-2xl border border-red-900/35 bg-black/25 p-4">
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.17em] text-red-300">Formato</dt>
-              <dd className="mt-2 text-sm font-semibold text-zinc-100">{production.format}</dd>
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.17em] text-red-300">{t('format')}</dt>
+              <dd className="mt-2 text-sm font-semibold text-zinc-100">{editorial.format}</dd>
             </div>
             <div className="rounded-2xl border border-red-900/35 bg-black/25 p-4">
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.17em] text-red-300">Género</dt>
-              <dd className="mt-2 text-sm font-semibold text-zinc-100">{production.genres.join(' y ')}</dd>
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.17em] text-red-300">{t('genre')}</dt>
+              <dd className="mt-2 text-sm font-semibold text-zinc-100">{editorial.genres.join(locale === 'es' ? ' y ' : ' & ')}</dd>
             </div>
             <div className="rounded-2xl border border-red-900/35 bg-black/25 p-4">
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.17em] text-red-300">Estado editorial</dt>
-              <dd className="mt-2 text-sm font-semibold text-zinc-100">{production.editorialStatus}</dd>
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.17em] text-red-300">{t('status')}</dt>
+              <dd className="mt-2 text-sm font-semibold text-zinc-100">{editorial.editorialStatus}</dd>
             </div>
           </dl>
 
           <Link
             to={production.route}
+            id={`portfolio-explore-${entry.id}`} data-history-origin
             className="akai-btn-primary mt-8 gap-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
-            Conocer la obra
+            {t('viewWork')}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
@@ -82,8 +81,12 @@ const FeaturedProductionCard: React.FC<{ entry: PortfolioEntry }> = ({ entry }) 
 };
 
 const Trabajos: React.FC = () => {
+  const { locale: current } = useLocale();
+  const locale = i18nPilot ? current : 'es';
+  const t = publicCopy('projects', locale);
+  const editorial = yorutsugiEditorial[locale];
   return (
-    <div className="w-full overflow-hidden">
+    <div className="w-full overflow-hidden" lang={locale}>
       <header className="relative isolate overflow-hidden pt-28 sm:pt-32 lg:pt-36" aria-labelledby="portfolio-page-title">
         <div
           aria-hidden="true"
@@ -98,35 +101,34 @@ const Trabajos: React.FC = () => {
         <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8 lg:pb-24">
           <div className="flex items-center gap-3">
             <div aria-hidden="true" className="akai-hud-line" />
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-red-300">PROYECTOS Y PRODUCCIONES</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-red-300">{t('tag')}</p>
           </div>
 
-          <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1.12fr)_minmax(20rem,0.88fr)] lg:items-center lg:gap-14">
+          <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.12fr)_minmax(20rem,0.88fr)] lg:items-center lg:gap-14">
             <div className="min-w-0 animate-fade-up motion-reduce:animate-none">
-              <h1
+              <h1 tabIndex={-1} data-route-focus=""
                 id="portfolio-page-title"
-                className="max-w-4xl text-[2.45rem] font-black leading-[1.07] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.5rem] xl:text-6xl"
+                className="max-w-4xl text-[2.45rem] font-black leading-[1.07] tracking-[-0.035em] text-white [overflow-wrap:anywhere] sm:text-5xl lg:text-[3.5rem] xl:text-6xl"
               >
-                Producciones originales y un portafolio en evolución.
+                {t('title')}
               </h1>
               <p className="mt-6 max-w-3xl text-base leading-relaxed text-zinc-300 sm:text-lg">
-                Este espacio comienza con YORUTSUGI, la primera producción original de Kyoru Studio. El catálogo crecerá cuando nuevos
-                trabajos cuenten con información y créditos verificados.
+                {t('intro')}
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
-                  to={yorutsugi.route}
+                  to={yorutsugi.route} id="portfolio-discover-yorutsugi" data-history-origin
                   className="akai-btn-primary gap-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
-                  Descubrir {yorutsugi.title}
+                  {t('discover')} {yorutsugi.title}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   to="/contact"
                   className="akai-btn-secondary motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
-                  Presentar un proyecto
+                  {t('submit')}
                 </Link>
               </div>
             </div>
@@ -139,7 +141,7 @@ const Trabajos: React.FC = () => {
                 <div className="relative flex items-center justify-between gap-4">
                   <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-red-300">
                     <Layers3 className="h-4 w-4" />
-                    Selección editorial
+                    {t('selection')}
                   </span>
                   <span className="h-2 w-2 rounded-full bg-red-400 shadow-[0_0_18px_rgba(248,113,113,0.9)]" />
                 </div>
@@ -150,13 +152,13 @@ const Trabajos: React.FC = () => {
                     {yorutsugi.title}
                   </p>
                   <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-300">
-                    {yorutsugi.format} de {yorutsugi.genres.join(' y ').toLowerCase()}.
+                    {locale === 'es' ? `${editorial.format} de ${editorial.genres.join(' y ').toLowerCase()}.` : `Original ${editorial.genres.join('-').toLowerCase()} manga.`}
                   </p>
                 </div>
 
                 <div className="relative mt-10 flex flex-wrap gap-2">
-                  <span className="akai-chip">{yorutsugi.label}</span>
-                  <span className="akai-chip">{yorutsugi.editorialStatus}</span>
+                  <span className="akai-chip">{editorial.label}</span>
+                  <span className="akai-chip">{editorial.editorialStatus}</span>
                 </div>
               </div>
             </div>
@@ -173,13 +175,13 @@ const Trabajos: React.FC = () => {
           <div className="max-w-3xl">
             <div className="flex items-center gap-3">
               <div aria-hidden="true" className="akai-hud-line" />
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-red-300">PRODUCCIÓN DESTACADA</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-red-300">{t('picks')}</p>
             </div>
             <h2 id="original-production-title" className="akai-section-title mt-3">
-              Una obra propia en desarrollo.
+              {t('featured')}
             </h2>
             <p className="akai-section-subtitle max-w-3xl leading-relaxed">
-              Por ahora, esta selección presenta únicamente la producción original cuya relación con Kyoru Studio está confirmada.
+              {t('featuredBody')}
             </p>
           </div>
 
@@ -196,13 +198,12 @@ const Trabajos: React.FC = () => {
               <Sparkles className="h-6 w-6" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-red-300">CATÁLOGO EN EVOLUCIÓN</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-red-300">{t('growing')}</p>
               <h2 id="future-portfolio-title" className="mt-2 text-2xl font-bold text-white sm:text-3xl">
-                Preparado para incorporar futuros trabajos.
+                {t('future')}
               </h2>
               <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-300 sm:text-base">
-                Nuevos proyectos comerciales y producciones originales se añadirán cuando dispongan de contenido, créditos y una
-                clasificación administrativa que permita presentarlos con precisión.
+                {t('futureBody')}
               </p>
             </div>
           </div>
@@ -221,18 +222,18 @@ const Trabajos: React.FC = () => {
 
             <div className="mx-auto max-w-3xl animate-fade-up motion-reduce:animate-none">
               <BookOpen className="mx-auto h-6 w-6 text-red-300" aria-hidden="true" />
-              <p className="mt-4 text-xs font-semibold uppercase tracking-[0.24em] text-red-300">HABLEMOS DE TU PROYECTO</p>
+              <p className="mt-4 text-xs font-semibold uppercase tracking-[0.24em] text-red-300">{t('talk')}</p>
               <h2 id="portfolio-contact-title" className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                ¿Tienes una idea que quieres convertir en proyecto?
+                {t('question')}
               </h2>
               <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-300 sm:text-base">
-                Comparte tus objetivos y el alcance inicial para comenzar una conversación clara sobre lo que necesitas.
+                {t('proposal')}
               </p>
               <Link
                 to="/contact"
                 className="akai-btn-primary mt-7 gap-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
-                Presentar mi proyecto
+                {t('myProject')}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>

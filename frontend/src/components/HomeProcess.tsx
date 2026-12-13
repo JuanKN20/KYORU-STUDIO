@@ -1,14 +1,17 @@
+import { homeCopy as t } from '../data/homeCopy';
+import { useLocale } from '../hooks/useLocale';
 import { useEffect, useRef } from 'react';
 
 const steps = [
-  ['00', 'THE UNKNOWN', 'The unknown is where every act of creation begins.'],
-  ['01', 'IMAGINE', 'Shaping a possibility into a direction.'],
-  ['02', 'DESIGN', 'Turning an idea into structure, language and experience.'],
-  ['03', 'BUILD', 'Making it functional, tangible and technically sound.'],
-  ['04', 'BRING IT TO LIFE', 'Taking a concept from possibility to something real.'],
-];
+  ['00', 'stageUnknown', 'stageUnknownBody'],
+  ['01', 'stageImagine', 'stageImagineBody'],
+  ['02', 'stageDesign', 'stageDesignBody'],
+  ['03', 'stageBuild', 'stageBuildBody'],
+  ['04', 'stageLife', 'stageLifeBody'],
+] as const;
 
 export default function HomeProcess() {
+  const { locale } = useLocale();
   const section = useRef<HTMLElement>(null);
   useEffect(() => {
     const root = section.current;
@@ -49,9 +52,9 @@ export default function HomeProcess() {
     <section ref={section} className="kyoru-process" aria-labelledby="home-process-title">
       <div className="kyoru-making">
         <header className="kyoru-making__header">
-          <div className="kyoru-section-index"><span>PROCESS</span></div>
-          <h2 id="home-process-title"><span>FROM NOTHING</span>TO SOMETHING.</h2>
-          <p>A signal becomes direction, structure and, ultimately, something real.</p>
+          <div className="kyoru-section-index"><span>{t.process[locale]}</span></div>
+          <h2 id="home-process-title"><span>{t.fromNothing[locale]}</span>{t.something[locale]}</h2>
+          <p>{t.signal[locale]}</p>
         </header>
         <div className="kyoru-making__journey">
           <div className="kyoru-making__visual" aria-hidden="true">
@@ -62,13 +65,13 @@ export default function HomeProcess() {
               <path className="kyoru-making__signal" d="M35 245L265 55" />
               <path className="kyoru-making__point" d="M150 143L157 150L150 157L143 150Z" />
             </svg>
-            <span className="kyoru-making__real">REAL.</span>
+            <span className="kyoru-making__real">{t.processReal[locale]}</span>
           </div>
           <ol className="kyoru-making__sequence kyoru-process__sequence">
             {steps.map(([index, title, description], stage) => (
               <li className="kyoru-making__step" data-stage={stage} key={index}>
                 <span className="kyoru-making__index">{index}</span>
-                <div><h3>{title}</h3><p>{description}</p></div>
+                <div><h3>{t[title][locale]}</h3><p>{t[description][locale]}</p></div>
               </li>
             ))}
           </ol>
