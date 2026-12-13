@@ -1,54 +1,59 @@
+import { publicCopy } from '../data/remainingPublicCopy';
+import { i18nPilot, useLocale } from '../hooks/useLocale';
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from '../components/PilotLink';
 import { ArrowRight, BookOpen, Boxes, Clapperboard, Code2 } from 'lucide-react';
 
 const studioAreas = [
   {
     number: '01',
-    title: 'Desarrollo Web',
-    description: 'Construimos sitios, interfaces y productos digitales claros, funcionales y adaptados a cada proyecto.',
+    title: 'areaWeb',
+    description: 'areaWebBody',
     icon: Code2,
   },
   {
     number: '02',
-    title: 'Modelado y Experiencias 3D',
-    description: 'Damos forma tridimensional a productos, espacios y conceptos para visualizar y explorar ideas.',
+    title: 'area3d',
+    description: 'area3dBody',
     icon: Boxes,
   },
   {
     number: '03',
-    title: 'Animación y Contenido Digital',
-    description: 'Comunicamos ideas mediante movimiento, narrativa visual y piezas digitales.',
+    title: 'areaMotion',
+    description: 'areaMotionBody',
     icon: Clapperboard,
   },
-];
+] as const;
 
 const processSteps = [
   {
     number: '01',
-    title: 'Entender',
-    description: 'Partimos de la necesidad, el contexto y los objetivos para definir qué debe resolver el proyecto.',
+    title: 'p1',
+    description: 'p1Body',
   },
   {
     number: '02',
-    title: 'Diseñar',
-    description: 'Establecemos una dirección visual y técnica coherente con el alcance y la experiencia buscada.',
+    title: 'p2',
+    description: 'p2Body',
   },
   {
     number: '03',
-    title: 'Construir',
-    description: 'Convertimos esa dirección en una solución funcional, cuidando las disciplinas que intervienen.',
+    title: 'p3',
+    description: 'p3Body',
   },
   {
     number: '04',
-    title: 'Refinar',
-    description: 'Revisamos y ajustamos el resultado para que sea claro, sólido y consistente.',
+    title: 'p4',
+    description: 'p4Body',
   },
-];
+] as const;
 
 const Estudio: React.FC = () => {
+  const { locale: current } = useLocale();
+  const locale = i18nPilot ? current : 'es';
+  const t = publicCopy('studio', locale);
   return (
-    <div className="w-full overflow-hidden">
+    <div className="w-full overflow-hidden" lang={locale}>
       <header className="relative isolate overflow-hidden pt-28 sm:pt-32 lg:pt-36" aria-labelledby="studio-page-title">
         <div
           aria-hidden="true"
@@ -66,19 +71,18 @@ const Estudio: React.FC = () => {
               <div className="flex items-center gap-3">
                 <div aria-hidden="true" className="akai-hud-line" />
                 <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-red-300 sm:text-xs sm:tracking-[0.24em]">
-                  ESTUDIO CREATIVO Y TECNOLÓGICO
+                  {t('tag')}
                 </p>
               </div>
 
-              <h1
+              <h1 tabIndex={-1} data-route-focus=""
                 id="studio-page-title"
                 className="mt-6 max-w-4xl break-words text-[2.45rem] font-black leading-[1.07] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.5rem] xl:text-6xl"
               >
-                Damos forma a ideas en las que la creatividad y la tecnología trabajan juntas.
+                {t('title')}
               </h1>
               <p className="mt-6 max-w-3xl text-base leading-relaxed text-zinc-300 sm:text-lg">
-                Kyoru Studio desarrolla soluciones y experiencias digitales integrando desarrollo web, 3D y producción visual bajo
-                una dirección coherente para cada proyecto.
+                {t('intro')}
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -86,14 +90,14 @@ const Estudio: React.FC = () => {
                   to="/contact"
                   className="akai-btn-primary w-full gap-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto"
                 >
-                  Hablemos de tu proyecto
+                  {t('cta')}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   to="/trabajos"
                   className="akai-btn-secondary w-full motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto"
                 >
-                  Ver nuestros trabajos
+                  {t('work')}
                 </Link>
               </div>
             </div>
@@ -114,7 +118,7 @@ const Estudio: React.FC = () => {
                     <span className="h-1.5 w-1.5 rounded-full bg-zinc-600" />
                   </div>
                   <span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-zinc-400 sm:text-[10px] sm:tracking-[0.24em]">
-                    Kyoru / Studio System
+                    {t('systemEs')}
                   </span>
                 </div>
 
@@ -130,7 +134,7 @@ const Estudio: React.FC = () => {
                 </div>
 
                 <div className="absolute inset-x-4 bottom-5 grid grid-cols-3 gap-2 sm:inset-x-6 sm:bottom-7 sm:gap-3">
-                  {['Web', '3D', 'Animación'].map((discipline) => (
+                  {['Web', '3D', t('techMotion')].map((discipline) => (
                     <div
                       key={discipline}
                       className="flex min-h-11 min-w-0 items-center justify-center rounded-xl border border-red-500/25 bg-black/70 px-2 py-2 text-center shadow-akai-soft"
@@ -154,25 +158,23 @@ const Estudio: React.FC = () => {
         <div className="max-w-2xl">
           <div className="flex items-center gap-3">
             <div aria-hidden="true" className="akai-hud-line" />
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-red-300">QUIÉN ES KYORU</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-red-300">{t('about')}</p>
           </div>
           <h2 id="about-kyoru-title" className="akai-section-title mt-3">
-            Un estudio multidisciplinario para construir experiencias digitales.
+            {t('aboutTitle')}
           </h2>
         </div>
 
         <div className="akai-panel p-6 sm:p-8">
           <p className="text-base leading-relaxed text-zinc-200 sm:text-lg">
-            Kyoru Studio combina creatividad, tecnología y producción digital para transformar ideas en soluciones visuales y
-            funcionales.
+            {t('aboutBody')}
           </p>
           <p className="mt-4 text-sm leading-relaxed text-zinc-300 sm:text-base">
-            Cada proyecto parte de una necesidad concreta y busca una dirección clara entre concepto, forma y ejecución, sin separar
-            la intención creativa de la realidad técnica.
+            {t('aboutMore')}
           </p>
 
-          <ul className="mt-7 grid gap-3 sm:grid-cols-3" aria-label="Enfoque multidisciplinario de Kyoru Studio">
-            {['Creatividad', 'Tecnología', 'Producción digital'].map((focus) => (
+          <ul className="mt-7 grid gap-3 sm:grid-cols-3" aria-label={t('focusLabel')}>
+            {[t('focusCreative'), t('focusTech'), t('focusProduction')].map((focus) => (
               <li key={focus} className="rounded-2xl border border-red-900/35 bg-black/25 px-4 py-4 text-sm font-semibold text-zinc-100">
                 <span aria-hidden="true" className="mr-2 text-red-300">/</span>
                 {focus}
@@ -186,13 +188,13 @@ const Estudio: React.FC = () => {
         <div className="max-w-3xl">
           <div className="flex items-center gap-3">
             <div aria-hidden="true" className="akai-hud-line" />
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-red-300">ÁREAS DE TRABAJO</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-red-300">{t('areas')}</p>
           </div>
           <h2 id="studio-areas-title" className="akai-section-title mt-3">
-            Tres disciplinas, una visión integrada.
+            {t('areasTitle')}
           </h2>
           <p className="akai-section-subtitle leading-relaxed">
-            Las áreas de Kyoru pueden responder a una necesidad específica o combinarse para construir una experiencia coherente.
+            {t('areasBody')}
           </p>
         </div>
 
@@ -218,9 +220,9 @@ const Estudio: React.FC = () => {
                   <span className="text-sm font-black tracking-[0.22em] text-red-300">{area.number}</span>
                 </div>
                 <h3 id={headingId} className="mt-6 text-2xl font-bold leading-tight text-white">
-                  {area.title}
+                  {t(area.title)}
                 </h3>
-                <p className="mt-4 text-sm leading-relaxed text-zinc-300 sm:text-base">{area.description}</p>
+                <p className="mt-4 text-sm leading-relaxed text-zinc-300 sm:text-base">{t(area.description)}</p>
               </article>
             );
           })}
@@ -230,7 +232,7 @@ const Estudio: React.FC = () => {
           to="/services"
           className="akai-btn-secondary mt-8 gap-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
         >
-          Explorar todos los servicios
+          {t('services')}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </section>
@@ -247,13 +249,13 @@ const Estudio: React.FC = () => {
           <div className="max-w-3xl">
             <div className="flex items-center gap-3">
               <div aria-hidden="true" className="akai-hud-line" />
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-red-300">NUESTRO ENFOQUE</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-red-300">{t('approach')}</p>
             </div>
             <h2 id="studio-process-title" className="akai-section-title mt-3">
-              Un proceso claro para avanzar de la idea al resultado.
+              {t('approachTitle')}
             </h2>
             <p className="akai-section-subtitle leading-relaxed">
-              Una estructura sencilla para tomar decisiones, construir con intención y revisar cada resultado antes de darlo por terminado.
+              {t('approachBody')}
             </p>
           </div>
 
@@ -262,8 +264,8 @@ const Estudio: React.FC = () => {
               <li key={step.number} className="min-w-0">
                 <article className="akai-panel h-full p-6 sm:p-7">
                   <p className="text-sm font-black tracking-[0.22em] text-red-300">{step.number}</p>
-                  <h3 className="mt-5 text-2xl font-bold text-white">{step.title}</h3>
-                  <p className="mt-4 text-sm leading-relaxed text-zinc-300">{step.description}</p>
+                  <h3 className="mt-5 text-2xl font-bold text-white">{t(step.title)}</h3>
+                  <p className="mt-4 text-sm leading-relaxed text-zinc-300">{t(step.description)}</p>
                 </article>
               </li>
             ))}
@@ -275,31 +277,29 @@ const Estudio: React.FC = () => {
         <div className="max-w-3xl">
           <div className="flex items-center gap-3">
             <div aria-hidden="true" className="akai-hud-line" />
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-red-300">DIRECCIÓN</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-red-300">{t('direction')}</p>
           </div>
           <h2 id="studio-principles-title" className="akai-section-title mt-3">
-            Lo que guía al estudio.
+            {t('directionTitle')}
           </h2>
         </div>
 
         <div className="mt-10 grid gap-5 lg:grid-cols-2">
           <article className="akai-panel relative overflow-hidden p-6 sm:p-8">
             <div aria-hidden="true" className="absolute right-0 top-0 h-32 w-32 rounded-full bg-red-600/10 blur-3xl" />
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-red-300">MISIÓN</p>
-            <h3 className="mt-4 text-2xl font-bold leading-tight text-white sm:text-3xl">Crear con propósito y ejecutar con claridad.</h3>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-red-300">{t('mission')}</p>
+            <h3 className="mt-4 text-2xl font-bold leading-tight text-white sm:text-3xl">{t('missionTitle')}</h3>
             <p className="mt-5 text-sm leading-relaxed text-zinc-300 sm:text-base">
-              Crear soluciones y experiencias digitales que conecten creatividad, tecnología y ejecución para transformar ideas en
-              proyectos claros, funcionales y memorables.
+              {t('missionBody')}
             </p>
           </article>
 
           <article className="akai-panel relative overflow-hidden p-6 sm:p-8">
             <div aria-hidden="true" className="absolute bottom-0 left-0 h-32 w-32 rounded-full bg-red-600/10 blur-3xl" />
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-red-300">VISIÓN</p>
-            <h3 className="mt-4 text-2xl font-bold leading-tight text-white sm:text-3xl">Crecer como un estudio con identidad propia.</h3>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-red-300">{t('vision')}</p>
+            <h3 className="mt-4 text-2xl font-bold leading-tight text-white sm:text-3xl">{t('visionTitle')}</h3>
             <p className="mt-5 text-sm leading-relaxed text-zinc-300 sm:text-base">
-              Consolidar Kyoru Studio como un estudio creativo y tecnológico que crezca de forma responsable, amplíe sus capacidades
-              y desarrolle proyectos con identidad y valor duradero.
+              {t('visionBody')}
             </p>
           </article>
         </div>
@@ -320,20 +320,19 @@ const Estudio: React.FC = () => {
             <div className="min-w-0">
               <div className="flex items-center gap-3">
                 <div aria-hidden="true" className="akai-hud-line" />
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-red-300">PRODUCCIONES ORIGINALES</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-red-300">{t('originals')}</p>
               </div>
               <h2 id="studio-originals-title" className="akai-section-title mt-3">
-                Ideas que también nacen dentro del estudio.
+                {t('originalsTitle')}
               </h2>
               <p className="mt-5 max-w-3xl text-sm leading-relaxed text-zinc-300 sm:text-base">
-                Kyoru también desarrolla propiedad intelectual y producciones originales. YORUTSUGI es la primera obra presentada por
-                el estudio y actualmente se encuentra en desarrollo.
+                {t('originalsBody')}
               </p>
               <Link
-                to="/trabajos/yorutsugi"
+                to="/trabajos/yorutsugi" id="studio-explore-yorutsugi" data-history-origin
                 className="akai-btn-secondary mt-7 gap-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
-                Conocer YORUTSUGI
+                {t('yorutsugi')}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
@@ -341,7 +340,7 @@ const Estudio: React.FC = () => {
             <div className="relative min-w-0 rounded-3xl border border-red-500/25 bg-black/55 p-6 text-center shadow-akai-soft sm:p-8">
               <BookOpen className="mx-auto h-7 w-7 text-red-200" aria-hidden="true" />
               <p className="mt-5 break-words text-3xl font-black tracking-[-0.04em] text-white sm:text-4xl">YORUTSUGI</p>
-              <span className="akai-chip mt-4">En desarrollo</span>
+              <span className="akai-chip mt-4">{t('status')}</span>
             </div>
           </div>
         </article>
@@ -359,19 +358,18 @@ const Estudio: React.FC = () => {
           />
 
           <div className="mx-auto max-w-3xl animate-fade-up motion-reduce:animate-none">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-red-300">HABLEMOS DE TU PROYECTO</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-red-300">{t('talk')}</p>
             <h2 id="studio-contact-title" className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Conversemos sobre lo que quieres crear.
+              {t('talkTitle')}
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-300 sm:text-base">
-              Cuéntanos tu idea, necesidad o punto de partida para explorar una dirección creativa y tecnológica adecuada para el
-              proyecto.
+              {t('talkBody')}
             </p>
             <Link
               to="/contact"
               className="akai-btn-primary mt-7 gap-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
-              Iniciar conversación
+              {t('talkCta')}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

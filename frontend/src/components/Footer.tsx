@@ -1,46 +1,49 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from './PilotLink';
+import { shellCopy as t } from '../data/shellCopy';
+import { useLocale } from '../hooks/useLocale';
 import { ArrowRight } from 'lucide-react';
 
 const primaryLinks = [
-  { to: '/', label: 'Home' },
-  { to: '/services', label: 'Services' },
-  { to: '/trabajos', label: 'Projects' },
-  { to: '/estudio', label: 'Studio' },
-  { to: '/contact', label: 'Contact' },
-];
+  { to: '/', label: 'home' },
+  { to: '/services', label: 'services' },
+  { to: '/trabajos', label: 'projects' },
+  { to: '/estudio', label: 'studio' },
+  { to: '/contact', label: 'contact' },
+] as const;
 
 const Footer: React.FC = () => {
+  const { locale } = useLocale();
   const year = new Date().getFullYear();
 
   return (
-    <footer className="kyoru-footer">
+    <footer lang={locale} className="kyoru-footer">
       <div className="kyoru-end__inner">
         <div className="kyoru-end__brand">
-          <Link to="/" className="kyoru-end__wordmark" aria-label="Kyoru Studio — Home">
+          <Link to="/" className="kyoru-end__wordmark" aria-label={t.footerHome[locale]}>
             KYORU STUDIO
           </Link>
-          <p>An independent studio for digital experiences, visual productions and original worlds.</p>
+          <p>{t.about[locale]}</p>
         </div>
 
         <div className="kyoru-end__columns">
-          <nav className="kyoru-end__nav" aria-label="Footer navigation">
-            <h2>NAVIGATION</h2>
+          <nav className="kyoru-end__nav" aria-label={t.footerNav[locale]}>
+            <h2>{t.nav[locale]}</h2>
             <ul>
               {primaryLinks.map((item) => (
                 <li key={item.to}>
-                  <Link to={item.to}>{item.label}</Link>
+                  <Link to={item.to}>{t[item.label][locale]}</Link>
                 </li>
               ))}
             </ul>
           </nav>
 
           <section className="kyoru-end__original" aria-labelledby="footer-productions-title">
-            <h2 id="footer-productions-title">ORIGINAL PRODUCTION</h2>
+            <h2 id="footer-productions-title">{t.original[locale]}</h2>
             <Link to="/trabajos/yorutsugi">
               <span>
                 <strong>YORUTSUGI</strong>
-                <small>IN DEVELOPMENT</small>
+                <small>{t.development[locale]}</small>
               </span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
@@ -48,8 +51,8 @@ const Footer: React.FC = () => {
         </div>
 
         <div className="kyoru-end__bottom">
-          <p>© {year} Kyoru Studio. All rights reserved.</p>
-          <p>ART × TECHNOLOGY × STORY</p>
+          <p>© {year} Kyoru Studio. {t.rights[locale]}</p>
+          <p>{t.descriptor[locale]}</p>
         </div>
       </div>
     </footer>

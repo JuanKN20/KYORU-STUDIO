@@ -1,5 +1,7 @@
+import { homeCopy as t } from '../data/homeCopy';
+import { useLocale } from '../hooks/useLocale';
 import React, { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import Link from '../components/PilotLink';
 import { ArrowRight } from 'lucide-react';
 import KyoruHero from '../components/KyoruHero';
 import HomeCapabilities from '../components/HomeCapabilities';
@@ -11,6 +13,7 @@ import HomeContactFinale from '../components/HomeContactFinale';
 import { yorutsugi } from '../data/yorutsugi';
 
 const Home: React.FC = () => {
+  const { locale } = useLocale();
   const selectedWorkRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -59,32 +62,32 @@ const Home: React.FC = () => {
   }, []);
 
   return (
-    <div className="w-full">
+    <div className="w-full" lang={locale}>
       <KyoruHero />
 
       <section className="kyoru-selected-work kyoru-selected-work--world" aria-labelledby="selected-work-title">
         <div className="kyoru-selected-work__inner">
           <div className="kyoru-section-index">
-            <span>SELECTED WORK</span>
+            <span>{t.selected[locale]}</span>
           </div>
 
           <article ref={selectedWorkRef} className="kyoru-selected-work__feature">
             <div className="kyoru-selected-work__field">
               <img className="kyoru-selected-work__art" src="/images/Yorutsugi 1.png"
-                alt="Official YORUTSUGI artwork: a red-haired character overlooking a city at sunset."
+                alt={t.selectedAlt[locale]}
                 width={1672} height={941} loading="lazy" decoding="async" />
             </div>
 
             <div className="kyoru-selected-work__content">
-              <p className="kyoru-selected-work__eyebrow">KYORU ORIGINAL / 001</p>
+              <p className="kyoru-selected-work__eyebrow">{t.original[locale]}</p>
               <h2 id="selected-work-title" className="kyoru-selected-work__title">YORUTSUGI</h2>
-              <p className="kyoru-selected-work__type">Original Manga / Fantasy / Action</p>
-              <p className="kyoru-selected-work__status">In Development</p>
+              <p className="kyoru-selected-work__type">{t.selectedKind[locale]}</p>
+              <p className="kyoru-selected-work__status">{t.selectedStatus[locale]}</p>
               <p className="kyoru-selected-work__description">
-                A world taking shape. An original fantasy-action manga by Kyoru Studio.
+                {t.selectedIntro[locale]}
               </p>
               <Link to={yorutsugi.route} className="kyoru-inline-action">
-                <span>EXPLORE YORUTSUGI</span>
+                <span>{t.exploreYorutsugi[locale]}</span>
                 <span className="kyoru-inline-action__line" aria-hidden="true" />
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>

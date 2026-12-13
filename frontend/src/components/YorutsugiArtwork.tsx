@@ -1,19 +1,24 @@
+import { publicCopy } from '../data/remainingPublicCopy';
 import React from 'react';
+import type { Locale } from '../data/locales';
 import { BookOpen } from 'lucide-react';
-import { yorutsugi } from '../data/yorutsugi';
+import { yorutsugi, yorutsugiEditorial } from '../data/yorutsugi';
 
 type YorutsugiArtworkProps = {
   className?: string;
   priority?: boolean;
+  locale?: Locale;
 };
 
-const YorutsugiArtwork: React.FC<YorutsugiArtworkProps> = ({ className = '', priority = false }) => {
+const YorutsugiArtwork: React.FC<YorutsugiArtworkProps> = ({ className = '', priority = false, locale = 'es' }) => {
+  const t = publicCopy('original', locale);
+  const editorial = yorutsugiEditorial[locale];
   if (yorutsugi.coverImageUrl) {
     return (
       <div className={`relative isolate overflow-hidden rounded-3xl border border-red-500/30 bg-black ${className}`}>
         <img
           src={yorutsugi.coverImageUrl}
-          alt={`Portada oficial de ${yorutsugi.title}`}
+          alt={t('cover', yorutsugi.title)}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
           className="absolute inset-0 h-full w-full object-cover"
@@ -38,10 +43,10 @@ const YorutsugiArtwork: React.FC<YorutsugiArtworkProps> = ({ className = '', pri
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-red-200">
             <BookOpen className="h-4 w-4" />
-            {yorutsugi.format}
+            {editorial.format}
           </span>
           <span className="rounded-full border border-red-500/35 bg-black/45 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-red-100">
-            {yorutsugi.editorialStatus}
+            {editorial.editorialStatus}
           </span>
         </div>
 
@@ -50,12 +55,12 @@ const YorutsugiArtwork: React.FC<YorutsugiArtworkProps> = ({ className = '', pri
             {yorutsugi.title}
           </p>
           <p className="mt-4 text-xs font-semibold uppercase tracking-[0.28em] text-red-200 sm:text-sm">
-            {yorutsugi.genres.join(' · ')}
+            {editorial.genres.join(' · ')}
           </p>
         </div>
 
         <p className="text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
-          Portada oficial pendiente de integración
+          {t('coverPending')}
         </p>
       </div>
     </div>

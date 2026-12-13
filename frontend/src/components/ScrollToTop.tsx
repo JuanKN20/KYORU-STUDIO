@@ -1,6 +1,7 @@
 import { useLayoutEffect } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
 import { entryKeyFor, lastCommittedEntry, markCommittedEntry, readEntry, rememberEntry } from '../services/navigationMemory';
+import { getPilotRoute } from '../data/locales';
 
 function hashTarget(hash: string) {
   if (!hash) return null;
@@ -58,10 +59,10 @@ const ScrollToTop: React.FC = () => {
       }
     }
 
-    const capabilities = pathname === '/' ? document.getElementById('home-capabilities') : null;
-    const snapshot = (origin?: HTMLAnchorElement, restoreFocus = false) => {
+    const capabilities = getPilotRoute(pathname)?.path === '/' ? document.getElementById('home-capabilities') : null;
+    const snapshot = (origin?: HTMLElement, restoreFocus = false, localeSwitch = false) => {
       const bounds = capabilities?.getBoundingClientRect();
-      const context = origin ? { id: origin.id, top: origin.getBoundingClientRect().top }
+      const context = origin && !localeSwitch ? { id: origin.id, top: origin.getBoundingClientRect().top }
         : bounds && bounds.top < window.innerHeight && bounds.bottom > 0
           ? { id: 'home-capabilities', top: bounds.top } : undefined;
       rememberEntry(key, { scroll: {
@@ -73,8 +74,8 @@ const ScrollToTop: React.FC = () => {
       // A scroll queued by keyboard focus can arrive after click but before the route commits.
       const focusId = readEntry(key)?.scroll?.focusId;
       const focused = document.activeElement;
-      if (focused instanceof HTMLAnchorElement && focused.id && focused.id === focusId) {
-        snapshot(focused, true);
+      if (focused instanceof HTMLElement && focused.id && focused.id === focusId) {
+        snapshot(focused, true, !(focused instanceof HTMLAnchorElement));
       } else {
         snapshot();
       }
@@ -83,6 +84,11 @@ const ScrollToTop: React.FC = () => {
       if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
       if (!link || link.origin !== window.location.origin || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
+      const localeOrigin = link.dataset.localeOrigin;
+      if (localeOrigin) {
+        snapshot(document.getElementById(localeOrigin) ?? undefined, event.detail === 0, true);
+        return;
+      }
       const origin = link.hasAttribute('data-history-origin') ? link : undefined;
       snapshot(origin, event.detail === 0 && document.activeElement === origin);
     };

@@ -46,16 +46,18 @@ npm run dev
 ## Cloudflare Workers Static Assets
 
 Si el proyecto ya estaba conectado con carpeta raiz del repositorio actual, actualiza el **Root directory** a `frontend`.
-El comando de build sigue siendo `npm run build` y el output directory sigue siendo `dist`.
+El comando del dashboard sigue siendo `npm install && npm run build`; el repositorio genera `dist-i18n-workers`.
 
 Checklist final Cloudflare Workers Static Assets:
 
 - Root directory: `frontend`
-- Build command: `npm run build`
-- Output directory: `dist`
+- Build command: `npm install && npm run build`
+- Deploy command: `npx wrangler deploy`
+- Version command: `npx wrangler versions upload`
+- Output directory: `dist-i18n-workers` (configurado en `frontend/wrangler.toml`)
 - Variable: `VITE_API_BASE_URL=https://yorurei-studio-backend1.onrender.com`
 - Variable: `VITE_SHOW_INTERNAL_ROUTES=false`
-- Fallback SPA: `frontend/wrangler.toml` debe mantener `not_found_handling = "single-page-application"`.
+- SEO: solo `WORKERS_CI_BRANCH=main` genera páginas indexables. Otras ramas y el build local generan `noindex`. Las rutas inexistentes devuelven HTTP 404 real.
 
 ## Render
 

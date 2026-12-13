@@ -1,3 +1,5 @@
+import type { Localized } from './locales';
+
 export type YorutsugiProtagonist = {
   name: string;
   alias: string | null;
@@ -52,3 +54,12 @@ export const yorutsugi: YorutsugiContent = {
   publications: [],
   officialLinks: [],
 };
+
+type ProductionCopy = Pick<YorutsugiContent, 'label' | 'format' | 'genres' | 'editorialStatus' | 'description'>;
+export const yorutsugiEditorial = {
+  en: {
+    label: 'Original production', format: 'Original manga', genres: ['Fantasy', 'Action'], editorialStatus: 'In development',
+    description: 'YORUTSUGI is an original fantasy-action manga by Kyoru Studio, currently in development.',
+  },
+  es: yorutsugi,
+} satisfies Localized<ProductionCopy>;

@@ -21,11 +21,25 @@ import AdminProducts from './admin/products/AdminProducts';
 import AdminContacts from './admin/contacts/AdminContacts';
 import AdminRootRedirect from './admin/AdminRootRedirect';
 import RouteMetadata from './components/RouteMetadata';
+import { i18nPilot } from './hooks/useLocale';
+import { corePublicPaths, localizedPath } from './data/locales';
+import { disciplines, servicePath } from './data/disciplines';
+
+const publicPages = {
+  '/': Home,
+  '/services': Services,
+  '/contact': Contact,
+  '/trabajos': Trabajos,
+  '/trabajos/yorutsugi': Yorutsugi,
+  '/estudio': Estudio,
+  '/juegos': Juegos,
+} satisfies Record<(typeof corePublicPaths)[number], typeof Home>;
 
 function AppContent() {
   const showInternalRoutes = import.meta.env.VITE_SHOW_INTERNAL_ROUTES === 'true';
   const location = useLocation();
   const isAdminPath = location.pathname.startsWith('/admin');
+  const legacyHome = { pathname: '/', search: location.search, hash: location.hash };
 
   return (
     <div className="akai-shell flex min-h-screen flex-col">
@@ -33,20 +47,27 @@ function AppContent() {
       {!isAdminPath ? <Navbar /> : null}
       <main className="w-full flex-1">
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/services/:slug" element={<ServiceDetail />} />
-          <Route path="/trabajos" element={<Trabajos />} />
-          <Route path="/trabajos/yorutsugi" element={<Yorutsugi />} />
-          <Route path="/estudio" element={<Estudio />} />
-          <Route path="/juegos" element={<Juegos />} />
-          <Route path="/contact" element={<Contact />} />
+          {corePublicPaths.flatMap((path) => {
+            const Page = publicPages[path];
+            return i18nPilot
+              ? (['en', 'es'] as const).map((locale) => {
+                  const url = localizedPath(path, locale);
+                  return <Route key={url} path={url} element={<Page />} />;
+                })
+              : [<Route key={path} path={path} element={<Page />} />];
+          })}
+          {i18nPilot
+            ? disciplines.flatMap(({ slug }) => (['en', 'es'] as const).map((locale) => {
+                const url = localizedPath(servicePath(slug), locale);
+                return <Route key={url} path={url} element={<ServiceDetail explicitSlug={slug} />} />;
+              }))
+            : <Route path="/services/:slug" element={<ServiceDetail />} />}
 
-          <Route path="/home" element={<Navigate to="/" replace />} />
+          <Route path="/home" element={<Navigate to={legacyHome} replace />} />
 
-          <Route path="/usuarios" element={<Navigate to="/" replace />} />
-          <Route path="/login" element={<Navigate to="/" replace />} />
-          <Route path="/noticias" element={<Navigate to="/" replace />} />
+          <Route path="/usuarios" element={<Navigate to={legacyHome} replace />} />
+          <Route path="/login" element={<Navigate to={legacyHome} replace />} />
+          <Route path="/noticias" element={<Navigate to={legacyHome} replace />} />
 
           {showInternalRoutes ? (
             <>

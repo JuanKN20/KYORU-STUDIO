@@ -1,0 +1,13 @@
+# Local QA configs for the separately built pilot and candidate.
+name = "kyoru-i18n-local"
+compatibility_date = "2026-05-07"
+
+[assets]
+directory = "./dist-i18n-preview"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+
+[env.candidate.assets]
+directory = "./dist-i18n-candidate"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"

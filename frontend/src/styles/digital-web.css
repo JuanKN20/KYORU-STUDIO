@@ -58,7 +58,7 @@
 .kyoru-digital__link:hover,
 .kyoru-digital__route:hover .kyoru-digital__route-name { text-decoration-thickness: 2px; }
 
-.kyoru-digital__hero { padding-block: calc(var(--kyoru-navbar-height) + 1rem) clamp(2.25rem, 5vw, 5rem); }
+.kyoru-digital__hero { padding-block: calc(var(--kyoru-navbar-height) + 1rem) clamp(1.75rem, 3vw, 2.75rem); }
 
 .kyoru-digital__hero-grid,
 .kyoru-digital__split {
@@ -69,7 +69,8 @@
 
 .kyoru-digital__hero-grid {
   align-items: end;
-  margin-top: clamp(1rem, 2.5vw, 2.5rem);
+  row-gap: clamp(1.25rem, 3vw, 2rem);
+  margin-top: clamp(.9rem, 2vw, 1.75rem);
 }
 
 .kyoru-digital__brief {
@@ -99,17 +100,15 @@
   line-height: 1.45;
 }
 .kyoru-digital .kyoru-digital__responsive {
-  max-width: 64rem;
-  margin-top: clamp(1.4rem, 3vw, 2.75rem);
-  margin-inline-start: auto;
+  max-inline-size: 65rem;
+  margin-block-start: clamp(1rem, 2vw, 1.75rem);
 }
 .kyoru-digital__screens {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 28%);
-  gap: clamp(.45rem, 1.55vw, 1.35rem);
-  align-items: end;
-  isolation: isolate;
-  padding-bottom: 1rem;
+  /* Near-equal image heights on narrow screens, with desktop leading in width. */
+  grid-template-columns: minmax(0, 3.5fr) minmax(0, 1fr);
+  column-gap: clamp(.5rem, 1.45vw, 1.25rem);
+  padding-bottom: .75rem;
   border-bottom: 1px solid var(--digital-rule);
 }
 .kyoru-digital__screens span {
@@ -118,14 +117,12 @@
   color: var(--digital-muted);
   font-size: .75rem;
 }
-.kyoru-digital__screens > div { display: flex; flex-direction: column-reverse; min-width: 0; }
-.kyoru-digital__desktop-shot img { clip-path: inset(0 1.15% 0 0); }
-.kyoru-digital__mobile-shot img { border: 1px solid var(--digital-rule); }
-
-@media (max-width: 47.999rem) {
-  .kyoru-digital__screens { align-items: start; }
-  .kyoru-digital__desktop-shot { padding-top: .8rem; }
-}
+.kyoru-digital__screens > div { display: contents; }
+.kyoru-digital__desktop-shot > * { grid-column: 1; }
+.kyoru-digital__mobile-shot > * { grid-column: 2; }
+.kyoru-digital__screens img { grid-row: 1; align-self: end; }
+.kyoru-digital__screens span { grid-row: 2; }
+.kyoru-digital__mobile-shot img { outline: 1px solid var(--digital-rule); outline-offset: -1px; }
 
 .kyoru-digital__capabilities,
 .kyoru-digital__case,
@@ -219,7 +216,7 @@
 @media (min-width: 48rem) {
   .kyoru-digital__hero-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
   .kyoru-digital__split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
-  .kyoru-digital__screens { grid-template-columns: minmax(0, 1fr) minmax(0, 20%); }
+  .kyoru-digital__screens { grid-template-columns: minmax(0, 3.85fr) minmax(0, 1fr); }
   .kyoru-digital__index {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     grid-template-rows: repeat(5, minmax(min-content, 1fr));

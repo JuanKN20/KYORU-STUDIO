@@ -1,59 +1,65 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import type { disciplines } from '../data/disciplines';
+import Link from './PilotLink';
+import { useLocale, i18nPilot } from '../hooks/useLocale';
+import { digitalWebCopy as t } from '../data/digitalWebCopy';
+import { servicesEditorial } from '../data/servicesEditorial';
+import { positioning, type disciplines } from '../data/disciplines';
 import { CapabilityIndex, ProcessMark } from './DigitalWebDiagrams';
 import '../styles/digital-web.css';
 
 type Props = {
   detail: (typeof disciplines)[number]['detail'];
-  availability: string;
+  position: keyof typeof positioning;
   next: { id: string; to: string; title: string };
 };
 
 const projectRoutes = [
-  { to: '/', name: 'Inicio', note: 'Una entrada editorial al trabajo y las producciones del estudio.' },
-  { to: '/services', name: 'Servicios', note: 'Un índice que conserva el contexto de cada disciplina.' },
+  { to: '/', name: t.homeName, note: t.homeNote },
+  { to: '/services', name: t.servicesName, note: t.servicesNote },
 ] as const;
 
 const process = [
-  { title: 'Descubrimiento', description: 'Acordar qué debe resolver el sitio, para quién y qué contenido necesita.' },
-  { title: 'Diseño y experiencia', description: 'Organizar la información, definir recorridos y probar la interfaz antes de construirla.' },
-  { title: 'Desarrollo e integración', description: 'Convertir el diseño en una web adaptable e integrar las funciones acordadas.' },
-  { title: 'Validación y entrega', description: 'Revisar los recorridos, el teclado y distintos tamaños de pantalla antes de la entrega.' },
+  { title: t.discovery, description: t.discoveryBody },
+  { title: t.design, description: t.designBody },
+  { title: t.development, description: t.developmentBody },
+  { title: t.validation, description: t.validationBody },
 ] as const;
 
-export default function DigitalWebDetail({ detail, availability, next }: Props) {
+export default function DigitalWebDetail({ detail, position, next }: Props) {
+  const { locale: routeLocale } = useLocale();
+  const locale = i18nPilot ? routeLocale : 'es';
+  const availability = positioning[position][locale];
   return (
-    <article className="kyoru-digital" lang="es">
+    <article className="kyoru-digital" lang={locale}>
       <header className="kyoru-digital__hero">
         <div className="kyoru-digital__rail">
           <Link to="/services" className="kyoru-digital__link">
-            <ArrowLeft aria-hidden="true" /> Todas las disciplinas
+            <ArrowLeft aria-hidden="true" /> {t.all[locale]}
           </Link>
           <div className="kyoru-digital__hero-grid">
             <h1 tabIndex={-1} data-route-focus="" data-route-pop-focus="">
-              Ideas que se <em>vuelven interactivas.</em>
+              {t.ideas[locale]} <em>{t.interactive[locale]}</em>
             </h1>
             <div className="kyoru-digital__brief">
-              <p className="kyoru-digital__status">{detail.title} <span aria-hidden="true">/</span> {availability}</p>
-              <p>{detail.description}</p>
+              <p className="kyoru-digital__status">{t.detailTitle[locale]} <span aria-hidden="true">/</span> {availability}</p>
+              <p>{t.detailDescription[locale]}</p>
               {detail.cta && <Link className="kyoru-digital__link" to={detail.cta.to}>
-                {detail.cta.label} <ArrowUpRight aria-hidden="true" />
+                {t.detailCta[locale]} <ArrowUpRight aria-hidden="true" />
               </Link>}
             </div>
           </div>
           <figure className="kyoru-digital__responsive">
             <div className="kyoru-digital__screens">
               <div className="kyoru-digital__desktop-shot">
-                <span aria-hidden="true">Escritorio</span>
-                <img src="/images/Kyoru/digital-web-home-desktop.webp" width={1280} height={800} fetchPriority="high" decoding="async" alt="Inicio de Kyoru Studio en escritorio, con navegación horizontal y la película al lado del titular." />
+                <span aria-hidden="true">{t.desktop[locale]}</span>
+                <img src="/images/Kyoru/digital-web-home-desktop.webp" width={1280} height={800} fetchPriority="high" decoding="async" alt={t.desktopAlt[locale]} />
               </div>
               <div className="kyoru-digital__mobile-shot">
-                <span aria-hidden="true">Móvil</span>
-                <img src="/images/Kyoru/digital-web-home-mobile.webp" width={390} height={844} decoding="async" alt="El mismo inicio en móvil: menú compacto, titular y contenido audiovisual apilados." />
+                <span aria-hidden="true">{t.mobile[locale]}</span>
+                <img src="/images/Kyoru/digital-web-home-mobile.webp" width={390} height={844} decoding="async" alt={t.mobileAlt[locale]} />
               </div>
             </div>
-            <figcaption>KYORU WEB · Inicio en escritorio y móvil</figcaption>
+            <figcaption>{t.homeCaption[locale]}</figcaption>
           </figure>
         </div>
       </header>
@@ -61,36 +67,36 @@ export default function DigitalWebDetail({ detail, availability, next }: Props) 
       <section className="kyoru-digital__capabilities" aria-labelledby="digital-capabilities">
         <div className="kyoru-digital__rail">
           <div>
-            <h2 id="digital-capabilities">Capacidades digitales</h2>
-            <p>{detail.scope}</p>
+            <h2 id="digital-capabilities">{t.digitalCapabilities[locale]}</h2>
+            <p>{t.detailScope[locale]}</p>
           </div>
-          <CapabilityIndex capabilities={detail.capabilities} />
+          <CapabilityIndex locale={locale} />
         </div>
       </section>
 
       <section className="kyoru-digital__case" aria-labelledby="digital-case">
         <div className="kyoru-digital__rail kyoru-digital__split">
           <div>
-            <h2 id="digital-case">La web de<br />Kyoru Studio.</h2>
-            <p className="kyoru-digital__status">Proyecto propio</p>
-            <p>La plataforma del estudio reúne trabajo creativo, servicios y mundos originales en una misma experiencia. La composición se adapta a pantallas pequeñas sin perder el recorrido entre disciplinas y contacto.</p>
+            <h2 id="digital-case">{t.siteTitle[locale]}<br />Kyoru Studio.</h2>
+            <p className="kyoru-digital__status">{t.inHouse[locale]}</p>
+            <p>{t.siteIntro[locale]}</p>
             <dl className="kyoru-digital__case-notes">
-              <div><dt>Multidispositivo</dt><dd>La navegación se adapta al espacio disponible.</dd></div>
-              <div><dt>Implementación</dt><dd>El índice de servicios conecta cada disciplina con su propio detalle.</dd></div>
-              <div><dt>Accesibilidad</dt><dd>Navegación por teclado y alternativa estática al movimiento.</dd></div>
+              <div><dt>{t.devices[locale]}</dt><dd>{t.deviceBody[locale]}</dd></div>
+              <div><dt>{t.implementation[locale]}</dt><dd>{t.implementationBody[locale]}</dd></div>
+              <div><dt>{t.access[locale]}</dt><dd>{t.accessBody[locale]}</dd></div>
             </dl>
           </div>
           <figure className="kyoru-digital__case-shot">
-            <img src="/images/Kyoru/digital-web-services-desktop.webp" width={1280} height={800} loading="lazy" decoding="async" alt="Servicios de Kyoru Studio en escritorio, con el Hero Film, los enlaces de entrada y el comienzo del índice de disciplinas." />
-            <figcaption>KYORU WEB · Índice de servicios</figcaption>
+            <img src="/images/Kyoru/digital-web-services-desktop.webp" width={1280} height={800} loading="lazy" decoding="async" alt={t.servicesAlt[locale]} />
+            <figcaption>{t.serviceCaption[locale]}</figcaption>
           </figure>
-          <nav className="kyoru-digital__routes" aria-label="Recorrido por el proyecto propio">
+          <nav className="kyoru-digital__routes" aria-label={t.tour[locale]}>
             <ul role="list">
               {projectRoutes.map(({ to, name, note }) => (
                 <li key={to}>
                   <Link to={to} className="kyoru-digital__route">
-                    <span className="kyoru-digital__route-name">{name}</span>
-                    <span className="kyoru-digital__route-note">{note}</span>
+                    <span className="kyoru-digital__route-name">{name[locale]}</span>
+                    <span className="kyoru-digital__route-note">{note[locale]}</span>
                     <ArrowUpRight aria-hidden="true" />
                   </Link>
                 </li>
@@ -102,15 +108,15 @@ export default function DigitalWebDetail({ detail, availability, next }: Props) 
 
       <section className="kyoru-digital__method" aria-labelledby="digital-method">
         <div className="kyoru-digital__rail">
-          <h2 id="digital-method">Del propósito a la entrega.</h2>
-          <p>Una propuesta de trabajo que ajustamos al alcance de cada proyecto.</p>
+          <h2 id="digital-method">{t.method[locale]}</h2>
+          <p>{t.methodBody[locale]}</p>
           <ol className="kyoru-digital__steps" role="list">
             {process.map((step, index) => (
-              <li key={step.title}>
+              <li key={step.title.en}>
                 <span aria-hidden="true">0{index + 1}</span>
                 <ProcessMark step={index} />
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
+                <h3>{step.title[locale]}</h3>
+                <p>{step.description[locale]}</p>
               </li>
             ))}
           </ol>
@@ -120,19 +126,19 @@ export default function DigitalWebDetail({ detail, availability, next }: Props) 
       {detail.cta && <section className="kyoru-digital__contact" aria-labelledby="digital-contact">
         <div className="kyoru-digital__rail kyoru-digital__split">
           <div>
-            <h2 id="digital-contact">¿Qué necesita hacer tu web?</h2>
-            <p>Cuéntanos a quién quieres llegar y qué debería poder hacer en el sitio.</p>
+            <h2 id="digital-contact">{t.contact[locale]}</h2>
+            <p>{t.contactBody[locale]}</p>
           </div>
           <Link to={detail.cta.to} className="kyoru-digital__link">
-            {detail.cta.label} <ArrowUpRight aria-hidden="true" />
+            {t.detailCta[locale]} <ArrowUpRight aria-hidden="true" />
           </Link>
         </div>
       </section>}
 
-      <nav className="kyoru-digital__rail kyoru-digital__next" aria-label="Explorar disciplinas">
-        <p>Siguiente disciplina</p>
+      <nav className="kyoru-digital__rail kyoru-digital__next" aria-label={t.explore[locale]}>
+        <p>{t.next[locale]}</p>
         <Link id={next.id} data-history-origin to={next.to} className="kyoru-digital__link">
-          {next.title} <ArrowRight aria-hidden="true" />
+          {locale === 'en' ? servicesEditorial.en.disciplines.design.title : next.title} <ArrowRight aria-hidden="true" />
         </Link>
       </nav>
     </article>
