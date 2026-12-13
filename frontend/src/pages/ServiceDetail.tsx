@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import Link from '../components/PilotLink';
 import DigitalWebDetail from '../components/DigitalWebDetail';
 import DesignBrandingDetail from '../components/DesignBrandingDetail';
+import IllustrationMangaDetail from '../components/IllustrationMangaDetail';
 import { disciplines, findDiscipline, localizedDetail, positioning, servicePath } from '../data/disciplines';
 import { digitalWebCopy } from '../data/digitalWebCopy';
 import { i18nPilot, useLocale } from '../hooks/useLocale';
@@ -39,6 +40,16 @@ export default function ServiceDetail({ explicitSlug }: { explicitSlug?: string 
       availability={positioning[position][locale]}
       capabilities={detail.capabilities}
       scope={detail.scope}
+      next={{ id: nextLinkId, to: servicePath(next.slug), title: localizedDetail(next, locale).title }}
+    />;
+  }
+
+  if (discipline.id === 'illustration') {
+    return <IllustrationMangaDetail
+      locale={locale}
+      disciplineTitle={detail.title}
+      positioning={positioning[position][locale]}
+      capabilities={detail.capabilities}
       next={{ id: nextLinkId, to: servicePath(next.slug), title: localizedDetail(next, locale).title }}
     />;
   }
