@@ -1,0 +1,154 @@
+.kyoru-games {
+  --games-ink: var(--akai-black);
+  --games-paper: #eeece7;
+  --games-coal: #1a1d24;
+  --games-red: #701322;
+  --games-rose: #f1bfcb;
+  --games-muted: #c9c2c5;
+  --games-reading: #433a3d;
+  --games-rule: #655960;
+  --games-focus: var(--games-rose);
+  background: var(--games-ink);
+  color: var(--games-paper);
+  overflow-wrap: anywhere;
+}
+
+.kyoru-games__rail { max-width: 86rem; margin-inline: auto; padding-inline: var(--kyoru-page-gutter); }
+.kyoru-games :is(h1,h2) {
+  font-family: var(--kyoru-font-display);
+  font-weight: 400;
+  letter-spacing: -.038em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.kyoru-games h2 { font-size: clamp(2.1rem, 5vw, 4.35rem); }
+.kyoru-games :is(p,dd,figcaption) { color: var(--games-muted); line-height: 1.67; }
+.kyoru-games :is(a,button,summary,[tabindex]):focus-visible { outline: 2px solid var(--games-focus); outline-offset: 4px; }
+.kyoru-games ::selection { background: var(--games-red); color: var(--games-paper); }
+.kyoru-games__link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: .5em;
+  min-height: 44px;
+  max-width: 100%;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .26em;
+}
+.kyoru-games :is(a,button) svg { inline-size: 1em; block-size: 1em; flex: none; }
+.kyoru-games__link--primary { padding: .56em .9em; background: var(--games-paper); color: var(--games-ink); text-decoration: none; }
+
+.kyoru-games__hero { padding-block: calc(var(--kyoru-navbar-height) + .65rem) clamp(3rem, 7vw, 6.2rem); }
+.kyoru-games__orientation {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.2rem;
+  padding-block-end: .5rem;
+  border-block-end: 1px solid var(--games-rule);
+  color: var(--games-muted);
+  font-size: .875rem;
+}
+.kyoru-games__orientation a { color: var(--games-paper); }
+.kyoru-games h1 { margin-block: clamp(1.8rem, 4.2vw, 4rem) 1.45rem; max-width: 21ch; font-size: clamp(2.25rem, 7.6vw, 6rem); }
+.kyoru-games__spread { display: grid; align-items: end; gap: 1.6rem 4rem; }
+.kyoru-games__brief { display: grid; justify-items: start; gap: .75rem; max-width: 38ch; padding-block-end: .5rem; }
+.kyoru-games .kyoru-games__position { color: var(--games-rose); font-weight: 700; }
+.kyoru-games__schema { min-width: 0; border-block: 1px solid var(--games-rule); }
+.kyoru-games__map { width: 100%; max-height: 19rem; display: block; background: #141316; }
+.kyoru-games__map-tile { fill: var(--games-coal); stroke: #826574; }
+.kyoru-games__map-route { fill: #3b1825; stroke: #9e6979; }
+.kyoru-games__map-path { fill: none; stroke: var(--games-rose); stroke-dasharray: 3 5; stroke-width: 1.5; }
+.kyoru-games__map-node { stroke: var(--games-rose); stroke-width: 2; fill: var(--games-ink); }
+.kyoru-games__map-node--goal { fill: var(--games-red); }
+.kyoru-games__map-labels { display: flex; flex-wrap: wrap; gap: .35em .95em; justify-content: space-between; list-style: none; color: var(--games-rose); padding-block: .55rem; font-size: .875rem; }
+.kyoru-games__schema figcaption { margin-block-end: .65rem; font-size: .875rem; }
+
+.kyoru-games__capabilities { padding-block-end: clamp(3rem, 7vw, 6.4rem); }
+.kyoru-games__capabilities > p { max-width: 62ch; margin-block-start: .8rem; }
+.kyoru-games__capabilities dl { display: grid; gap: 1.1rem 2rem; margin-block-start: 1.5rem; }
+.kyoru-games__capabilities dl > div { border-block-start: 1px solid var(--games-rule); padding-block-start: .65rem; }
+.kyoru-games__capabilities dt { font-weight: 700; margin-block-end: .25rem; }
+
+.kyoru-games__lab { background: var(--games-paper); color: var(--games-ink); --games-focus: var(--games-red); padding-block: clamp(2.6rem, 6vw, 5.3rem); }
+.kyoru-games__lab p { color: var(--games-reading); }
+.kyoru-games__lab h2 { max-width: 20ch; }
+#games-demo { scroll-margin-block-start: calc(var(--kyoru-navbar-height) + 1.5rem); }
+.kyoru-games__intro { max-width: 64ch; margin-block: .75rem 1.5rem; }
+.kyoru-games__demo { display: grid; align-items: start; gap: 1.3rem clamp(1.5rem, 6vw, 6rem); }
+.kyoru-games__board { color: var(--games-paper); background: #24202a; }
+.kyoru-games__board svg { display: block; width: 100%; height: auto; padding: clamp(.45rem, 2vw, 1.25rem); }
+.kyoru-games__tile { fill: #24202a; stroke: #8d7b89; stroke-width: .75; }
+.kyoru-games__wall { fill: #4a3d48; }
+.kyoru-games__hatch { stroke: #bc9ba6; stroke-width: 1.5; }
+.kyoru-games__start { fill: none; stroke: #bc9ba6; stroke-width: 1.2; }
+.kyoru-games__goal { fill: none; stroke: var(--games-paper); stroke-width: 1.7; }
+.kyoru-games__piece { fill: #f9aabb; stroke: var(--games-ink); stroke-width: 1; }
+.kyoru-games__demo[data-outcome="complete"] .kyoru-games__goal { fill: var(--games-paper); }
+.kyoru-games__check { fill: none; stroke: var(--games-red); stroke-width: 2; }
+.kyoru-games__legend { display: flex; flex-wrap: wrap; gap: .4em 1.15em; margin-block-start: .6rem; list-style: none; color: var(--games-reading); font-size: .875rem; }
+.kyoru-games__legend li { display: flex; align-items: center; gap: .5em; }
+.kyoru-games__legend li span { display: block; width: .67em; height: .67em; flex: none; background: var(--games-red); transform: rotate(45deg); }
+.kyoru-games__legend span[data-key="1"] { background: repeating-linear-gradient(45deg,var(--games-reading) 0 1px,transparent 1px 3px); transform: none; border: 1px solid var(--games-reading); }
+.kyoru-games__legend span[data-key="2"] { background: transparent; border: 1px solid var(--games-ink); }
+.kyoru-games__interaction { display: grid; gap: .65rem; }
+.kyoru-games__directions { display: grid; justify-content: start; grid-template-columns: repeat(3, minmax(44px, 3.2rem)); gap: .25rem; }
+.kyoru-games__directions button:first-child { grid-column: 2; }
+.kyoru-games__directions button:nth-child(2) { grid-column: 1; }
+.kyoru-games__directions button,
+.kyoru-games__reset { display: inline-flex; align-items: center; justify-content: center; gap: .46em; min-height: 44px; font-weight: 700; }
+.kyoru-games__directions button { min-width: 44px; border: 1px solid var(--games-red); background: var(--games-red); color: var(--games-paper); touch-action: manipulation; }
+.kyoru-games__directions button:active:not([aria-disabled="true"]) { background: var(--games-ink); border-color: var(--games-ink); }
+.kyoru-games__directions button[aria-disabled="true"] { background: transparent; color: var(--games-reading); border-color: #a8939a; cursor: default; }
+.kyoru-games__reset { justify-self: start; text-align: start; text-decoration: underline; text-underline-offset: .25em; }
+.kyoru-games__lab .kyoru-games__status { border-block-start: 1px solid #a8939a; padding-block-start: .55em; color: var(--games-red); font-weight: 700; min-block-size: 3.4em; }
+.kyoru-games__board-description summary { min-height: 44px; padding-block: .6em; cursor: pointer; text-decoration: underline; text-underline-offset: .23em; }
+.kyoru-games__board-description p { margin-block-end: .35em; }
+.kyoru-games__anatomy { margin-block-start: clamp(2.5rem, 6vw, 5rem); }
+.kyoru-games__anatomy ol { display: grid; list-style: none; margin-block-start: 1rem; gap: 1rem; }
+.kyoru-games__anatomy li { padding-block-start: .6rem; border-block-start: 1px solid #a8939a; }
+.kyoru-games__anatomy li > div { display: flex; align-items: center; gap: .5em; color: var(--games-red); margin-block-end: .25rem; }
+.kyoru-games__anatomy li h3 { font-weight: 700; }
+.kyoru-games__anatomy li svg { width: .95em; height: .95em; margin-inline-start: auto; flex: none; }
+.kyoru-games__anatomy li span, .kyoru-games__process li span { font-variant-numeric: tabular-nums; font-size: .875em; }
+
+.kyoru-games__research { padding-block: clamp(3rem, 7.5vw, 7.5rem); display: grid; align-items: start; gap: 1rem 3.5rem; }
+.kyoru-games__research h2 { max-width: 18ch; }
+.kyoru-games__research p { max-width: 54ch; }
+.kyoru-games__research p + p { margin-block-start: .7em; }
+.kyoru-games__productions { grid-column: 1 / -1; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)); }
+.kyoru-games__productions img { height: auto; max-width: 100%; }
+.kyoru-games__process { padding-block-end: clamp(3rem, 7vw, 6rem); }
+.kyoru-games__process ol { list-style: none; display: grid; gap: 1rem; margin-block-start: 1.25rem; }
+.kyoru-games__process li { display: grid; grid-template-columns: auto minmax(0,1fr); column-gap: .6rem; border-block-start: 1px solid var(--games-rule); padding-block-start: .75rem; }
+.kyoru-games__process li span { color: var(--games-rose); }
+.kyoru-games__process h3 { font-weight: 700; }
+.kyoru-games__process p { grid-column: 2; }
+.kyoru-games__end { background: #371522; padding-block: clamp(2.2rem, 5vw, 4.15rem); }
+.kyoru-games__end p { color: #f1d3dd; }
+.kyoru-games__invitation { display: grid; gap: 1rem 3rem; align-items: center; }
+.kyoru-games__invitation p { margin-block-end: .65rem; }
+.kyoru-games__path { display: flex; justify-content: space-between; align-items: end; column-gap: 1rem; row-gap: .5rem; flex-wrap: wrap; border-block-start: 1px solid #a57d8d; margin-block-start: 2rem; padding-block-start: .75rem; }
+.kyoru-games__path p { font-size: .875rem; }
+
+@media (hover: hover) {
+  .kyoru-games__link:hover { color: var(--games-rose); }
+  .kyoru-games__link--primary:hover { background: #f5dce2; color: var(--games-ink); }
+  .kyoru-games__directions button:hover:not([aria-disabled="true"]) { color: var(--games-red); background: var(--games-paper); }
+  .kyoru-games__reset:hover, .kyoru-games__board-description summary:hover { color: var(--games-red); }
+}
+@media (min-width: 48rem) {
+  .kyoru-games__spread { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); align-items: start; }
+  .kyoru-games__brief { padding-block-start: clamp(.45rem, 2vw, 1.8rem); }
+  .kyoru-games__schema { margin-block-start: -1.2rem; }
+  .kyoru-games__capabilities dl { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .kyoru-games__demo { grid-template-columns: minmax(0,1.45fr) minmax(0,1fr); }
+  .kyoru-games__anatomy ol, .kyoru-games__process ol { grid-template-columns: repeat(4,minmax(0,1fr)); column-gap: 1.2rem; }
+  .kyoru-games__research, .kyoru-games__invitation { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); }
+}
+@media (max-width: 32rem) {
+  .kyoru-games__anatomy li svg { transform: rotate(90deg); }
+}

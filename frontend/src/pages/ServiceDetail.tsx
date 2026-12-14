@@ -2,8 +2,14 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useParams } from 'react-router-dom';
 import Link from '../components/PilotLink';
 import DigitalWebDetail from '../components/DigitalWebDetail';
+import DesignBrandingDetail from '../components/DesignBrandingDetail';
+import IllustrationMangaDetail from '../components/IllustrationMangaDetail';
+import Visualization3DDetail from '../components/Visualization3DDetail';
+import AnimationMotionDetail from '../components/AnimationMotionDetail';
+import GamesInteractiveDetail from '../components/GamesInteractiveDetail';
 import { disciplines, findDiscipline, localizedDetail, positioning, servicePath } from '../data/disciplines';
 import { digitalWebCopy } from '../data/digitalWebCopy';
+import { servicesEditorial } from '../data/servicesEditorial';
 import { i18nPilot, useLocale } from '../hooks/useLocale';
 import NotFound from './NotFound';
 
@@ -29,6 +35,68 @@ export default function ServiceDetail({ explicitSlug }: { explicitSlug?: string 
     return <DigitalWebDetail detail={detail} position={position} next={{
       id: nextLinkId, to: servicePath(next.slug), title: localizedDetail(next, locale).title,
     }} />;
+  }
+
+  if (discipline.id === 'design') {
+    return <DesignBrandingDetail
+      locale={locale}
+      disciplineTitle={detail.title}
+      availability={positioning[position][locale]}
+      capabilities={detail.capabilities}
+      scope={detail.scope}
+      next={{ id: nextLinkId, to: servicePath(next.slug), title: localizedDetail(next, locale).title }}
+    />;
+  }
+
+  if (discipline.id === 'illustration') {
+    return <IllustrationMangaDetail
+      locale={locale}
+      disciplineTitle={detail.title}
+      positioning={positioning[position][locale]}
+      capabilities={detail.capabilities}
+      next={{ id: nextLinkId, to: servicePath(next.slug), title: localizedDetail(next, locale).title }}
+    />;
+  }
+
+  if (discipline.id === '3d') {
+    const editorial = servicesEditorial[locale].disciplines;
+    return <Visualization3DDetail
+      locale={locale}
+      disciplineTitle={editorial['3d'].title}
+      description={detail.description}
+      positioning={positioning[position][locale]}
+      capabilities={detail.capabilities}
+      scope={detail.scope}
+      contactLabel={detail.cta?.label}
+      next={{ id: nextLinkId, to: servicePath(next.slug), title: editorial[next.id].title }}
+    />;
+  }
+
+  if (discipline.id === 'motion') {
+    const editorial = servicesEditorial[locale].disciplines;
+    return <AnimationMotionDetail
+      locale={locale}
+      disciplineTitle={editorial.motion.title}
+      description={detail.description}
+      positioning={positioning[position][locale]}
+      scope={detail.scope}
+      capabilities={detail.capabilities}
+      contactLabel={detail.cta?.label}
+      next={{ id: nextLinkId, to: servicePath(next.slug), title: editorial[next.id].title }}
+    />;
+  }
+
+  if (discipline.id === 'games') {
+    return <GamesInteractiveDetail
+      locale={locale}
+      disciplineTitle={servicesEditorial[locale].disciplines.games.title}
+      description={detail.description}
+      positioning={positioning[position][locale]}
+      scope={detail.scope}
+      capabilities={detail.capabilities}
+      detailPath={servicePath(discipline.slug)}
+      next={{ id: nextLinkId, to: servicePath(next.slug), title: next.id === 'digital' ? digitalWebCopy.detailTitle[locale] : localizedDetail(next, locale).title }}
+    />;
   }
 
   return (
