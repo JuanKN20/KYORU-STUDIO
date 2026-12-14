@@ -6,6 +6,7 @@ import DesignBrandingDetail from '../components/DesignBrandingDetail';
 import IllustrationMangaDetail from '../components/IllustrationMangaDetail';
 import Visualization3DDetail from '../components/Visualization3DDetail';
 import AnimationMotionDetail from '../components/AnimationMotionDetail';
+import GamesInteractiveDetail from '../components/GamesInteractiveDetail';
 import { disciplines, findDiscipline, localizedDetail, positioning, servicePath } from '../data/disciplines';
 import { digitalWebCopy } from '../data/digitalWebCopy';
 import { servicesEditorial } from '../data/servicesEditorial';
@@ -82,6 +83,19 @@ export default function ServiceDetail({ explicitSlug }: { explicitSlug?: string 
       capabilities={detail.capabilities}
       contactLabel={detail.cta?.label}
       next={{ id: nextLinkId, to: servicePath(next.slug), title: editorial[next.id].title }}
+    />;
+  }
+
+  if (discipline.id === 'games') {
+    return <GamesInteractiveDetail
+      locale={locale}
+      disciplineTitle={servicesEditorial[locale].disciplines.games.title}
+      description={detail.description}
+      positioning={positioning[position][locale]}
+      scope={detail.scope}
+      capabilities={detail.capabilities}
+      detailPath={servicePath(discipline.slug)}
+      next={{ id: nextLinkId, to: servicePath(next.slug), title: next.id === 'digital' ? digitalWebCopy.detailTitle[locale] : localizedDetail(next, locale).title }}
     />;
   }
 
