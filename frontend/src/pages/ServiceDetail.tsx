@@ -5,6 +5,7 @@ import DigitalWebDetail from '../components/DigitalWebDetail';
 import DesignBrandingDetail from '../components/DesignBrandingDetail';
 import IllustrationMangaDetail from '../components/IllustrationMangaDetail';
 import Visualization3DDetail from '../components/Visualization3DDetail';
+import AnimationMotionDetail from '../components/AnimationMotionDetail';
 import { disciplines, findDiscipline, localizedDetail, positioning, servicePath } from '../data/disciplines';
 import { digitalWebCopy } from '../data/digitalWebCopy';
 import { servicesEditorial } from '../data/servicesEditorial';
@@ -65,6 +66,20 @@ export default function ServiceDetail({ explicitSlug }: { explicitSlug?: string 
       positioning={positioning[position][locale]}
       capabilities={detail.capabilities}
       scope={detail.scope}
+      contactLabel={detail.cta?.label}
+      next={{ id: nextLinkId, to: servicePath(next.slug), title: editorial[next.id].title }}
+    />;
+  }
+
+  if (discipline.id === 'motion') {
+    const editorial = servicesEditorial[locale].disciplines;
+    return <AnimationMotionDetail
+      locale={locale}
+      disciplineTitle={editorial.motion.title}
+      description={detail.description}
+      positioning={positioning[position][locale]}
+      scope={detail.scope}
+      capabilities={detail.capabilities}
       contactLabel={detail.cta?.label}
       next={{ id: nextLinkId, to: servicePath(next.slug), title: editorial[next.id].title }}
     />;

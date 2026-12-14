@@ -1,0 +1,170 @@
+.kyoru-motion {
+  --motion-ink: var(--akai-black);
+  --motion-paper: #eeece7;
+  --motion-muted: #c9c2c5;
+  --motion-soft: #f2bbca;
+  --motion-rule: #5a5058;
+  --motion-wine: #701322;
+  background: var(--motion-ink);
+  color: var(--motion-paper);
+  overflow-wrap: anywhere;
+}
+
+.kyoru-motion__rail { width: 100%; max-width: 86rem; margin-inline: auto; padding-inline: var(--kyoru-page-gutter); }
+.kyoru-motion :is(h1, h2, h3, p, dl, dd, ol, figure) { margin: 0; }
+.kyoru-motion :is(h1, h2) {
+  font-family: var(--kyoru-font-display);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -.036em;
+  text-wrap: balance;
+}
+.kyoru-motion h2 { font-size: clamp(2.05rem, 4.7vw, 4.25rem); }
+.kyoru-motion h3 { font-size: 1.16rem; line-height: 1.22; font-weight: 700; }
+.kyoru-motion p { line-height: 1.62; }
+.kyoru-motion h2 + p { max-width: 58ch; margin-block-start: .8rem; }
+.kyoru-motion ::selection { background: var(--motion-wine); color: var(--motion-paper); }
+.kyoru-motion :is(a, button, input, h1, section) { scroll-margin-block-start: calc(var(--kyoru-navbar-height) + 1rem); }
+.kyoru-motion :is(a, h1):focus-visible { outline: 2px solid var(--motion-paper); outline-offset: 4px; }
+
+.kyoru-motion__link {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  font-weight: 700;
+  line-height: 1.26;
+  text-decoration: underline;
+  text-underline-offset: .27em;
+}
+.kyoru-motion__link svg, .kyoru-motion__controls button svg { width: 1em; height: 1em; flex: none; }
+.kyoru-motion__link:hover { text-decoration-thickness: .13em; }
+.kyoru-motion__link--primary { padding: .65em 1em; background: var(--motion-paper); color: var(--motion-ink); text-decoration: none; }
+.kyoru-motion__link--primary:hover { background: #f5dce2; }
+
+.kyoru-motion__hero { padding-block: calc(var(--kyoru-navbar-height) + .7rem) clamp(2.8rem, 7.1vw, 6.5rem); }
+.kyoru-motion__orientation {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  padding-block-end: .35rem;
+  border-bottom: 1px solid var(--motion-rule);
+  font-size: .875rem;
+}
+.kyoru-motion__orientation > span { color: var(--motion-muted); }
+.kyoru-motion__opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.45rem clamp(2rem, 5.5vw, 5.75rem);
+  margin-block-start: clamp(1.55rem, 4.5vw, 4rem);
+}
+.kyoru-motion__opening h1 { max-width: 14ch; font-size: clamp(2.65rem, 7vw, 5rem); }
+.kyoru-motion__brief { display: grid; justify-items: start; gap: .65rem; max-width: 42ch; }
+.kyoru-motion__brief > p:not(.kyoru-motion__position) { color: var(--motion-muted); font-size: 1.05rem; }
+.kyoru-motion__position { color: var(--motion-soft); font-size: .9rem; font-weight: 700; }
+.kyoru-motion__hero-sheet {
+  --arc-color: #e193aa;
+  align-self: end;
+  min-width: 0;
+  padding: clamp(.8rem, 2.6vw, 1.85rem);
+  background: #34101d;
+  color: var(--motion-paper);
+}
+.kyoru-motion__contact-sheet, .kyoru-motion__track { display: block; width: 100%; height: auto; }
+.kyoru-motion__arc { fill: none; stroke: var(--arc-color, var(--motion-wine)); stroke-width: 1.4; }
+.kyoru-motion__sheet-rule { fill: none; stroke: #b57b90; stroke-width: .75; }
+.kyoru-motion__sheet-tick { fill: none; stroke: #e6a8ba; stroke-width: .75; stroke-dasharray: 3 3; }
+.kyoru-motion__ghost { fill: #34101d; stroke: var(--motion-soft); stroke-width: 1.5; }
+.kyoru-motion__sheet-pose { fill: var(--motion-paper); }
+.kyoru-motion__endpoint { display: flex; justify-content: space-between; gap: .65rem; margin-inline: 11%; font-size: .82rem; font-weight: 700; }
+.kyoru-motion__hero-sheet figcaption { margin-block-start: 1.15rem; color: #f1d3dd; font-size: .875rem; line-height: 1.5; }
+
+.kyoru-motion__capabilities {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.6rem clamp(2rem, 6.5vw, 6.5rem);
+  padding-block-end: clamp(3.5rem, 8vw, 7rem);
+}
+.kyoru-motion :is(.kyoru-motion__capabilities, .kyoru-motion__applications) h2 + p { color: var(--motion-muted); }
+.kyoru-motion :is(.kyoru-motion__capabilities, .kyoru-motion__applications) dl > div { border-top: 1px solid var(--motion-rule); padding-block: .8rem 1rem; }
+.kyoru-motion dt { font-weight: 700; line-height: 1.25; }
+.kyoru-motion dd { margin-block-start: .35rem; color: var(--motion-muted); line-height: 1.56; }
+
+.kyoru-motion__study { background: var(--motion-paper); color: var(--motion-ink); padding-block: clamp(3.1rem, 7.5vw, 6.8rem); }
+.kyoru-motion__study h2 + p { color: #473c42; }
+.kyoru-motion__demo { margin-block: clamp(1.4rem, 4vw, 2.75rem) clamp(1.6rem, 4.3vw, 3.1rem); }
+.kyoru-motion__tracks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.15rem clamp(1.5rem, 4.5vw, 4.1rem); }
+.kyoru-motion__tracks figure { padding-block: .7rem .8rem; border-block: 1px solid #9c8a92; }
+.kyoru-motion__track-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .2rem .85rem; }
+.kyoru-motion__track-heading span { color: var(--motion-wine); font-size: .875rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kyoru-motion__tracks figcaption { font-size: .875rem; color: #473c42; line-height: 1.5; }
+.kyoru-motion__sample { fill: var(--motion-paper); stroke: var(--motion-wine); stroke-width: 1.3; }
+.kyoru-motion__track-pose { fill: var(--motion-wine); stroke: var(--motion-paper); stroke-width: 1.5; }
+.kyoru-motion__controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem 1.4rem; align-items: start; margin-block-start: 1.25rem; }
+.kyoru-motion__scrub-label { display: flex; justify-content: space-between; gap: .5rem; font-weight: 700; }
+.kyoru-motion__scrub-label span { font-variant-numeric: tabular-nums; }
+.kyoru-motion__scrub input { display: block; width: 100%; min-height: 44px; accent-color: var(--motion-wine); cursor: pointer; }
+.kyoru-motion__scrub p { font-size: .88rem; color: #473c42; }
+.kyoru-motion__controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  min-height: 44px;
+  max-width: 100%;
+  width: fit-content;
+  border: 1px solid var(--motion-wine);
+  background: var(--motion-wine);
+  color: var(--motion-paper);
+  padding: .65em .85em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.kyoru-motion__controls button:hover:not(:disabled) { background: #45121e; }
+.kyoru-motion__play-label { display: grid; }
+.kyoru-motion__play-label > span { grid-area: 1 / 1; }
+.kyoru-motion__play-label > span[aria-hidden] { visibility: hidden; }
+.kyoru-motion__controls button:disabled { color: #565052; border-color: #8e8186; background: #e1d9db; cursor: default; }
+.kyoru-motion__study :is(button, input):focus-visible { outline: 2px solid var(--motion-wine); outline-offset: 4px; }
+.kyoru-motion__principles { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem clamp(1rem, 4vw, 3rem); }
+.kyoru-motion__principles > div { border-top: 1px solid #9c8a92; padding-block-start: .75rem; }
+.kyoru-motion__principles dd { color: #473c42; }
+
+.kyoru-motion__applications { padding-block: clamp(3.5rem, 8.4vw, 7rem); }
+.kyoru-motion__applications dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: .2rem clamp(2rem, 7vw, 6rem); margin-block-start: 1.4rem; }
+.kyoru-motion__applications dt { font-family: var(--kyoru-font-display); font-size: clamp(1.45rem, 3.3vw, 2.6rem); font-weight: 400; }
+.kyoru-motion__applications figure { margin-block-start: .65rem; }
+.kyoru-motion__applications img { display: block; width: 100%; height: auto; }
+.kyoru-motion__applications figcaption { margin-block-start: .5rem; }
+
+.kyoru-motion__process { padding-block-end: clamp(3.3rem, 7.5vw, 6.4rem); }
+.kyoru-motion__process ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem 1.6rem; margin-block-start: 1.25rem; list-style: none; padding: 0; }
+.kyoru-motion__process li { border-top: 1px solid var(--motion-rule); padding-block-start: .68rem; }
+.kyoru-motion__process span { color: var(--motion-soft); font-variant-numeric: tabular-nums; font-size: .875rem; }
+.kyoru-motion__process h3 { margin-block: .35rem .3rem; }
+.kyoru-motion__process p { color: var(--motion-muted); }
+
+.kyoru-motion__end { background: #34101d; padding-block: clamp(2.8rem, 6.3vw, 5.8rem); }
+.kyoru-motion__invitation { display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem clamp(1.4rem, 6vw, 5rem); align-items: end; }
+.kyoru-motion__invitation p { max-width: 46ch; color: #f1d3dd; margin-block-end: .65rem; }
+.kyoru-motion__path { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: .6rem 1.25rem; margin-block-start: 2.3rem; padding-block-start: .65rem; border-top: 1px solid #9e7181; }
+.kyoru-motion__path p { color: var(--motion-soft); font-size: .875rem; }
+
+@media (min-width: 44rem) {
+  .kyoru-motion__tracks, .kyoru-motion__principles, .kyoru-motion__applications dl, .kyoru-motion__process ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kyoru-motion__controls { grid-template-columns: minmax(0, 1fr) auto; }
+  .kyoru-motion__controls button { align-self: start; }
+}
+
+@media (min-width: 59rem) {
+  .kyoru-motion__opening { grid-template-columns: minmax(0, .95fr) minmax(0, 1.2fr); grid-template-areas: 'title sheet' 'brief sheet'; }
+  .kyoru-motion__opening h1 { grid-area: title; }
+  .kyoru-motion__brief { grid-area: brief; }
+  .kyoru-motion__opening .kyoru-motion__hero-sheet { grid-area: sheet; align-self: center; }
+  .kyoru-motion__capabilities { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
+  .kyoru-motion__process ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .kyoru-motion__invitation { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
+}
