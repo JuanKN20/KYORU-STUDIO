@@ -4,8 +4,10 @@ import Link from '../components/PilotLink';
 import DigitalWebDetail from '../components/DigitalWebDetail';
 import DesignBrandingDetail from '../components/DesignBrandingDetail';
 import IllustrationMangaDetail from '../components/IllustrationMangaDetail';
+import Visualization3DDetail from '../components/Visualization3DDetail';
 import { disciplines, findDiscipline, localizedDetail, positioning, servicePath } from '../data/disciplines';
 import { digitalWebCopy } from '../data/digitalWebCopy';
+import { servicesEditorial } from '../data/servicesEditorial';
 import { i18nPilot, useLocale } from '../hooks/useLocale';
 import NotFound from './NotFound';
 
@@ -51,6 +53,20 @@ export default function ServiceDetail({ explicitSlug }: { explicitSlug?: string 
       positioning={positioning[position][locale]}
       capabilities={detail.capabilities}
       next={{ id: nextLinkId, to: servicePath(next.slug), title: localizedDetail(next, locale).title }}
+    />;
+  }
+
+  if (discipline.id === '3d') {
+    const editorial = servicesEditorial[locale].disciplines;
+    return <Visualization3DDetail
+      locale={locale}
+      disciplineTitle={editorial['3d'].title}
+      description={detail.description}
+      positioning={positioning[position][locale]}
+      capabilities={detail.capabilities}
+      scope={detail.scope}
+      contactLabel={detail.cta?.label}
+      next={{ id: nextLinkId, to: servicePath(next.slug), title: editorial[next.id].title }}
     />;
   }
 
